@@ -1,4 +1,5 @@
 const nav = document.querySelector("nav");
+const skyline = document.querySelector(".skyline");
 const sections = [...document.querySelectorAll(".chapter")];
 const links = sections.map(section => nav.querySelector(`a[href="./#${section.id}"]`));
 
@@ -14,6 +15,7 @@ function followScroll() {
     active = requested < 0 ? sections.length - 1 : requested;
   }
   nav.classList.toggle("expanded", window.scrollY > 86);
+  skyline.style.setProperty("--sky-drift", Math.min(window.scrollY * 0.09, 60) + "px");
   links.forEach((link, i) => {
     if (i === active && !link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
     if (i !== active) link.removeAttribute("aria-current");
@@ -21,6 +23,17 @@ function followScroll() {
 }
 
 if (sections.length) {
+  // Scroll within the current page while keeping the homepage URL clean.
+  const home = document.querySelector('link[rel="canonical"]').href;
+  document.querySelectorAll(`a[href="${home}"]`).forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.search || location.hash) history.pushState(null, "", "/");
+      nav.querySelector(".logo").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  });
   followScroll();
   window.addEventListener("scroll", followScroll, { passive: true });
   window.addEventListener("resize", followScroll);
@@ -58,7 +71,7 @@ function typeIn(element, delay, speed, showCaret) {
     }
   }
   const duration = Math.min(speed * (frames.length - 1), showCaret ? 790 : 510);
-  element.animate(frames, { delay, duration, fill: "backwards" });
+  element.animate(frames, { id: "reveal", delay, duration, fill: "backwards" });
   if (showCaret) {
     const caret = document.createElement("span");
     caret.className = "caret";
@@ -69,7 +82,7 @@ function typeIn(element, delay, speed, showCaret) {
     caret.style.top = bounds.top - origin.top + "px";
     caret.style.fontSize = getComputedStyle(element).fontSize;
     welcome.append(caret);
-    const animation = caret.animate([{ visibility: "hidden" }, ...caretFrames], { duration, delay });
+    const animation = caret.animate([{ visibility: "hidden" }, ...caretFrames], { id: "reveal", duration, delay });
     animation.onfinish = animation.oncancel = () => caret.remove();
   }
   return duration;
@@ -87,43 +100,50 @@ function reveal(group, delay) {
     delay += welcome ? duration + 70 : 95;
   });
   if (!welcome) {
-    group.animate([
-      { opacity: 0, transform: "translateY(12px)" },
-      { opacity: 1, transform: "none" },
-    ], { duration: 310, easing: "ease-out", fill: "backwards", delay: stagger });
+    // Keep the observed box stationary to prevent repeat triggers at the viewport edge.
+    group.animate([{ opacity: 0 }, { opacity: 1 }], {
+      id: "reveal", duration: 310, easing: "ease-out", fill: "backwards", delay: stagger,
+    });
   }
 }
 
-if (!reduced.matches && "IntersectionObserver" in window && Element.prototype.animate) {
+if ("IntersectionObserver" in window && Element.prototype.animate) {
+  function finishReveal(group) {
+    for (const animation of group.getAnimations({ subtree: true })) {
+      if (animation.id === "reveal") animation.finish();
+    }
+  }
+
   const observer = new IntersectionObserver(entries => {
     let stagger = 0;
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      target.classList.remove("waiting");
-      reveal(target, stagger);
-      stagger = Math.min(210, stagger + 70);
+      if (isIntersecting) {
+        target.classList.remove("waiting");
+        reveal(target, stagger);
+        stagger = Math.min(210, stagger + 70);
+      } else {
+        // Finish interrupted typing before a quick turn back up the page.
+        finishReveal(target);
+      }
     }
   });
+
   document.querySelectorAll("[data-reveal]").forEach(element => {
     element.classList.add("waiting");
     observer.observe(element);
   });
   document.addEventListener("focusin", event => {
     const group = event.target.closest("[data-reveal]");
-    group?.classList.remove("waiting");
-    group?.getAnimations({ subtree: true }).forEach(animation => animation.finish());
+    if (group) finishReveal(group);
   });
   // Letter positions change when a line reflows.
   let viewportWidth = innerWidth;
   window.addEventListener("resize", () => {
     if (viewportWidth === innerWidth) return;
     viewportWidth = innerWidth;
-    document.querySelectorAll("[data-type], .caret").forEach(element =>
-      element.getAnimations().forEach(animation => animation.finish())
-    );
+    finishReveal(document.body);
   });
   reduced.addEventListener("change", () => {
-    if (reduced.matches) document.getAnimations().forEach(animation => animation.finish());
+    if (reduced.matches) finishReveal(document.body);
   });
 }

@@ -10,31 +10,30 @@
     <meta property="og:title" content="Contact | Henry Umana" />
     <meta property="og:description" content="Get in touch with Henry Umana via the contact form." />
     <meta property="og:url" content="https://henrymumana.github.io/contact.html" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a pixel-art view of the Boston skyline." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Contact | Henry Umana" />
     <meta name="twitter:description" content="Get in touch with Henry Umana via the contact form." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=3" />
     <link rel="canonical" href="https://henrymumana.github.io/contact.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=6" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
-    <script defer src="portfolio.js"></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+    <script defer src="portfolio.js?v=2"></script>
   </head>
   <body>
     <div class="container">
       <header>
         <nav aria-label="Primary">
-          <a class="logo" href="./#home" aria-label="Henry Umana, home">
-            <img src="favicon.svg?v=3" alt="" width="38" height="38" />
+          <a class="logo" href="https://henrymumana.github.io/" aria-label="Henry Umana, home">
+            <img src="favicon.svg?v=4" alt="" width="38" height="38" />
             <span>Henry Umana</span>
           </a>
           <a href="./#courses">Courses</a>
           <a href="./#skills">Skills</a>
-          <a href="./#lab">Lab</a>
           <a class="contact-link" href="contact.html" aria-current="page">Contact</a>
           <a class="resume" href="contact.html?request=resume" title="Request a copy of my resume">Resume <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
         </nav>
@@ -86,58 +85,17 @@
           <label data-reveal data-type for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
+          <p class="submission" role="status"></p>
           <button class="pill primary" type="submit"><span>Send message</span> <svg aria-hidden="true"><use href="icons.svg?v=2#send"></use></svg></button>
+          <p class="direct">Or email <a href="mailto:henrymumana@gmail.com">henrymumana@gmail.com</a></p>
         </form>
       </main>
 
       <footer>
-        <a href="./#home">Back to home</a>
+        <a href="https://henrymumana.github.io/">Back to home</a>
       </footer>
     </div>
 
-    <script>
-      const contactForm = document.querySelector(".contact-form");
-      const emailField = document.querySelector("#email");
-      const replyToField = document.querySelector("#replyto");
-
-      if (new URLSearchParams(location.search).get("request") === "resume") {
-        document.title = "Request a resume | Henry Umana";
-        document.querySelector(".contact-link").removeAttribute("aria-current");
-        document.querySelector(".resume").setAttribute("aria-current", "page");
-        document.querySelector("h1").innerHTML = "My <span>resume.</span>";
-        document.querySelector(".intro").textContent = "Use this form to request a copy of my resume by email.";
-        contactForm.elements._subject.value = "Resume request";
-        contactForm.elements.message.defaultValue = "Hi Henry, could you send me a copy of your resume? Thanks!";
-        contactForm.querySelector("button span").textContent = "Request resume";
-      }
-
-      const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-
-      if (contactForm && emailField) {
-        emailField.addEventListener("input", () => {
-          emailField.value = emailField.value.trim();
-          if (replyToField) {
-            replyToField.value = emailField.value;
-          }
-          emailField.setCustomValidity("");
-        });
-
-        contactForm.addEventListener("submit", (event) => {
-          emailField.value = emailField.value.trim();
-          if (replyToField) {
-            replyToField.value = emailField.value;
-          }
-
-          if (!isValidEmail(emailField.value)) {
-            emailField.setCustomValidity("Please enter a valid email address before submitting.");
-            emailField.reportValidity();
-            event.preventDefault();
-            return;
-          }
-
-          sessionStorage.setItem("contactFormSubmitted", "true");
-        });
-      }
-    </script>
+    <script src="contact.js"></script>
   </body>
 </html>

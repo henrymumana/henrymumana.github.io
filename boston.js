@@ -1,6 +1,6 @@
 // A pixel-art view of Back Bay across the Charles. Reuse the same seed so
 // changing the light never moves a building or a cloud.
-function paintBoston(canvas, sunset) {
+function paintBoston(canvas, sunset, windows) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width, height } = canvas;
@@ -77,6 +77,8 @@ function paintBoston(canvas, sunset) {
   const glass = sunset ? "#805481" : "#20559f";
   const lights = ["#ffcb84", "#ffe8a4", "#72d6ff", "#96dafe", "#4579e7"];
   function tower(x, y, w, face, shadow, spacing = 4) {
+    // Also cache the unlit windows, masking out buildings behind this one.
+    windows?.clearRect(x, y, w, shore-y);
     box(x, y, w, shore-y, face);
     const split = Math.floor(w * 0.64);
     box(x+split, y, w-split, shore-y, shadow);
@@ -84,7 +86,13 @@ function paintBoston(canvas, sunset) {
     for (let row = y+2; row < shore; row += spacing) {
       box(x, row+1, w, 1, "#040e3744");
       for (let col = 2; col < w-1; col += 3) {
-        if (random() > 0.53) continue;
+        if (random() > 0.53) {
+          if (windows && row < 232) {
+            windows.fillStyle = (row + col) % 3 ? "#ffe7a1" : "#bcefff";
+            windows.fillRect(x + col, row, 2, 1);
+          }
+          continue;
+        }
         box(x+col, row, 2, 1, random() < 0.47 ? pick(lights) : "#3862af");
       }
     }
@@ -194,11 +202,13 @@ function tick() {
   setTimeout(tick, 60000 - Date.now() % 60000);
 }
 
-paintBoston(canvas, false);
+const windowMap = canvas.cloneNode();
+paintBoston(canvas, false, windowMap.getContext("2d"));
 tick();
 panel.hidden = false;
 // Render each view just once. Fade the sunset layer over the night scene.
 const dusk = canvas.cloneNode();
+dusk.className = "dusk";
 dusk.style.opacity = 0;
 canvas.after(dusk);
 let rendered = false;
@@ -215,9 +225,75 @@ modes.forEach((mode) => {
   });
 });
 
-// Click or tap the sky for a burst of light. Keyboard activations land in the center.
 const sky = document.querySelector(".sky");
 sky.hidden = false;
+
+// The lights share the skyline's coordinate system, including its scroll offset.
+const overlay = canvas.cloneNode();
+dusk.after(overlay);
+const lights = overlay.getContext("2d");
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+let frame;
+let pointer;
+
+function illuminate(now) {
+  const { left, top, width, height } = overlay.getBoundingClientRect();
+  const x = (pointer.clientX - left) * overlay.width / width;
+  const y = (pointer.clientY - top) * overlay.height / height;
+  lights.clearRect(0, 0, overlay.width, overlay.height);
+
+  // Reveal a patch of windows and cast a column of light on the Charles.
+  lights.drawImage(windowMap, 0, 0);
+  const mask = lights.createRadialGradient(x, y, 10, x, y, 65);
+  mask.addColorStop(0, "#fff");
+  mask.addColorStop(1, "#fff0");
+  lights.globalCompositeOperation = "destination-in";
+  lights.fillStyle = mask;
+  lights.fillRect(0, 0, overlay.width, overlay.height);
+  lights.globalCompositeOperation = "source-over";
+  lights.globalAlpha = 0.32;
+  lights.fillRect(x - 65, y - 65, 130, 130);
+
+  const t = now / 1000;
+  for (let i = 0; i < 56; i++) {
+    const offset = Math.sin(i * 87 + t * 1.4) * (6 + i * 0.38);
+    lights.globalAlpha = (1 - i / 56) * (0.55 + 0.4 * Math.sin(i + t * 4));
+    lights.fillStyle = i % 3 ? "#ffdf92" : "#cbfaff";
+    lights.fillRect(Math.round(x + offset) - 3, 251 + i, 2 + i % 7, 1);
+  }
+
+  // Little four-point glints echo the star in the logo.
+  lights.fillStyle = "#e9fcff";
+  for (let i = 0; i < 13; i++) {
+    const angle = i * 2.4 + t * 0.22;
+    const radius = 9 + i * 2.8;
+    const sx = Math.round(x + Math.cos(angle) * radius);
+    const sy = Math.round(y + Math.sin(angle) * radius);
+    lights.globalAlpha = 0.55 + 0.45 * Math.sin(3 * t + 2 * i);
+    const size = i % 3 ? 1 : 2;
+    lights.fillRect(sx - size, sy, 2 * size + 1, 1);
+    lights.fillRect(sx, sy - size, 1, 2 * size + 1);
+  }
+  lights.globalAlpha = 1;
+  frame = requestAnimationFrame(illuminate);
+}
+
+function dim() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  lights.clearRect(0, 0, overlay.width, overlay.height);
+}
+
+sky.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch" || !motion.matches) return;
+  pointer = event;
+  frame ??= requestAnimationFrame(illuminate);
+});
+sky.addEventListener("pointerleave", dim);
+sky.addEventListener("pointercancel", dim);
+motion.addEventListener("change", dim);
+
+// Click or tap the sky for a burst of light. Keyboard activations land in the center.
 sky.addEventListener("click", event => {
   if (sky.childElementCount >= 120) return;
   const x = event.detail ? event.offsetX : sky.clientWidth / 2;

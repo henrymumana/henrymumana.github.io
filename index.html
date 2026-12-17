@@ -10,43 +10,48 @@
     <meta property="og:title" content="Henry Umana" />
     <meta property="og:description" content="Computer Science student website, courses, skills, and contact information." />
     <meta property="og:url" content="https://henrymumana.github.io/" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a pixel-art view of the Boston skyline." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Henry Umana" />
     <meta name="twitter:description" content="Computer Science student website, courses, skills, and contact information." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=3" />
     <link rel="canonical" href="https://henrymumana.github.io/" />
     <script>
-      if (window.location.pathname.endsWith('/index.html')) {
-        const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/');
-        window.location.replace(`${window.location.origin}${cleanPath}${window.location.search}${window.location.hash}`);
+      function normalizeHome() {
+        if (location.hash.slice(1) === "home") {
+          history.replaceState(null, "", "/");
+          window.scrollTo(0, 0);
+        } else if (location.pathname === "/index.html") {
+          history.replaceState(null, "", "/" + location.search + location.hash);
+        }
       }
+      normalizeHome();
+      window.addEventListener("hashchange", normalizeHome);
     </script>
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=6" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
-    <script defer src="portfolio.js"></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+    <script defer src="portfolio.js?v=2"></script>
   </head>
   <body>
     <div class="container portfolio">
       <header>
         <nav aria-label="Primary">
-          <a class="logo" href="./#home" aria-label="Henry Umana, home">
-            <img src="favicon.svg?v=3" alt="" width="38" height="38" />
+          <a class="logo" href="https://henrymumana.github.io/" aria-label="Henry Umana, home">
+            <img src="favicon.svg?v=4" alt="" width="38" height="38" />
             <span>Henry Umana</span>
           </a>
           <a href="./#courses">Courses</a>
           <a href="./#skills">Skills</a>
-          <a href="./#lab">Lab</a>
           <a class="contact-link" href="contact.html">Contact</a>
           <a class="resume" href="contact.html?request=resume" title="Request a copy of my resume">Resume <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
         </nav>
       </header>
 
-      <main id="home">
+      <main>
         <section class="hero" aria-labelledby="name">
           <div class="skyline" aria-hidden="true">
             <canvas width="900" height="360"></canvas>
@@ -80,7 +85,7 @@
               </div>
             </div>
           </div>
-          <script type="module" src="boston.js"></script>
+          <script type="module" src="boston.js?v=2"></script>
         </section>
 
         <section class="chapter wrap" id="courses" aria-labelledby="courses-title">
@@ -171,31 +176,11 @@
             </article>
           </div>
         </section>
-
-        <section class="chapter wrap" id="lab" aria-labelledby="lab-title">
-          <h2 id="lab-title" data-reveal><svg aria-hidden="true"><use href="icons.svg?v=2#flask"></use></svg> <span data-type>Algorithm lab</span></h2>
-          <div class="experiment" data-reveal>
-            <div>
-              <h3 data-type>Bubble sort</h3>
-              <p data-type>Compare two neighbors. If the left number is bigger, swap them. Each pass moves the largest remaining number to the right.</p>
-              <div class="controls" hidden>
-                <button class="pill primary" id="play" type="button">Play</button>
-                <button class="pill" id="step" type="button">Step</button>
-                <button class="pill" id="shuffle" type="button" aria-label="Shuffle numbers" title="Shuffle numbers"><svg aria-hidden="true"><use href="icons.svg?v=2#shuffle"></use></svg></button>
-              </div>
-            </div>
-            <div class="visual" hidden>
-              <ol aria-label="Current order"></ol>
-              <p id="result" role="status"></p>
-            </div>
-          </div>
-          <script type="module" src="sort.js"></script>
-        </section>
       </main>
 
       <footer class="wrap" data-reveal>
         <p data-type>Always learning, always building.</p>
-        <a href="#home">Back to top <svg aria-hidden="true"><use href="icons.svg?v=2#down"></use></svg></a>
+        <a href="https://henrymumana.github.io/">Back to top <svg aria-hidden="true"><use href="icons.svg?v=2#down"></use></svg></a>
       </footer>
     </div>
   </body>
