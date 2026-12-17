@@ -10,12 +10,14 @@
     <meta property="og:title" content="Henry Umana" />
     <meta property="og:description" content="Computer Science student website, courses, skills, and contact information." />
     <meta property="og:url" content="https://henrymumana.github.io/" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.svg" />
-    <meta property="og:image:alt" content="Stylized blue banner that reads Henry Umana" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a blue wireframe knot." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Henry Umana" />
     <meta name="twitter:description" content="Computer Science student website, courses, skills, and contact information." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.svg" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg" />
     <link rel="canonical" href="https://henrymumana.github.io/" />
     <script>
       if (window.location.pathname.endsWith('/index.html')) {
@@ -23,120 +25,105 @@
         window.location.replace(`${window.location.origin}${cleanPath}${window.location.search}${window.location.hash}`);
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=4" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   </head>
   <body>
-    <div class="background-glow" aria-hidden="true"></div>
-    <div class="grid-overlay" aria-hidden="true"></div>
-    <div class="floating-orb orb-one" aria-hidden="true"></div>
-    <div class="floating-orb orb-two" aria-hidden="true"></div>
-
-    <main class="container">
-      <header class="top-bar top-bar-right">
-        <nav aria-label="Primary navigation" class="top-nav">
-          <ul class="tabs">
-            <li><a class="active" href="https://henrymumana.github.io/">Home</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+    <div class="container">
+      <header>
+        <a class="logo" href="./" aria-label="HU. Home">HU<span>.</span></a>
+        <nav aria-label="Primary">
+          <a href="./#courses">Courses</a>
+          <a href="./#skills">Skills</a>
+          <a class="pill" href="contact.html">
+            Contact <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+          </a>
         </nav>
       </header>
 
-
-      <section class="hero" id="home">
-        <h1>Henry Umana</h1>
-        <p class="intro">
-          I'm a Computer Science student at Boston University.
-        </p>
-      </section>
-
-      <section class="card-grid" aria-label="Highlights">
-        <article class="card courses">
-          <h2>Relevant Courses</h2>
-          <ul>
-            <li>
-              <strong>Currently Taking:</strong>
-              <ul>
-                <li>
-                  <a
-                    href="https://www.bu.edu/academics/cas/courses/cas-cs-210/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    CS 210: Computer Systems
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.bu.edu/academics/cas/courses/cas-cs-132/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    CS 132: Geometric Algorithms
-                  </a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <strong>Taken:</strong>
-              <ul>
-                <li>
-                  <a
-                    href="https://www.bu.edu/academics/cas/courses/cas-cs-131/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    CS 131: Comb. Structures
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.bu.edu/academics/cas/courses/cas-cs-112/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    CS 112: Intro to CS II
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.bu.edu/academics/cas/courses/cas-cs-111/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    CS 111: Intro to CS I
-                  </a>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h2>Skills &amp; Tools</h2>
-          <ul>
-            <li>Languages: Python, Java</li>
-            <li>Tools: Git, GitHub, VS Code</li>
-            <li>Concepts: OOP, basic algorithms</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h2>Profiles</h2>
-          <p>
-            Connect with me on GitHub and LinkedIn.
-          </p>
-          <div class="links">
-            <a href="https://github.com/henrymumana" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/henryumana/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <main id="home">
+        <section class="hero" aria-labelledby="name">
+          <div>
+            <p class="greeting"><svg aria-hidden="true"><use href="icons.svg#terminal"></use></svg> Hello, I'm</p>
+            <h1 id="name">Henry <span>Umana.</span></h1>
+            <p class="intro">Computer Science student at <b>Boston University.</b></p>
+            <div class="links">
+              <a class="pill primary" href="contact.html">
+                Get in touch <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+              </a>
+              <a class="pill" href="https://github.com/henrymumana" target="_blank" rel="noreferrer">
+                <svg aria-hidden="true"><use href="icons.svg#github"></use></svg>
+                GitHub
+              </a>
+              <a class="pill" href="https://www.linkedin.com/in/henryumana/" target="_blank" rel="noreferrer">
+                <svg aria-hidden="true"><use href="icons.svg#linkedin"></use></svg>
+                LinkedIn
+              </a>
+            </div>
           </div>
-        </article>
-      </section>
+          <div class="art" aria-hidden="true">
+            <canvas id="knot" width="1200" height="1040"></canvas>
+          </div>
+          <script type="module" src="knot.js"></script>
+        </section>
 
-      <footer class="site-footer">
+        <section class="cards" aria-label="Highlights">
+          <article id="courses">
+            <h2><svg aria-hidden="true"><use href="icons.svg#cap"></use></svg> Relevant courses</h2>
+            <h3>Currently taking</h3>
+            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-210/" target="_blank" rel="noreferrer">
+              <code>CS 210</code> Computer Systems
+              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </a>
+            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-132/" target="_blank" rel="noreferrer">
+              <code>CS 132</code> Geometric Algorithms
+              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </a>
+
+            <h3>Completed</h3>
+            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-131/" target="_blank" rel="noreferrer">
+              <code>CS 131</code> Combinatorial Structures
+              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </a>
+            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-112/" target="_blank" rel="noreferrer">
+              <code>CS 112</code> Intro to CS II
+              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </a>
+            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-111/" target="_blank" rel="noreferrer">
+              <code>CS 111</code> Intro to CS I
+              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </a>
+          </article>
+
+          <article id="skills">
+            <h2><svg aria-hidden="true"><use href="icons.svg#code"></use></svg> Skills &amp; tools</h2>
+            <h3>Languages</h3>
+            <ul>
+              <li>Python</li>
+              <li>Java</li>
+            </ul>
+
+            <h3>Tools</h3>
+            <ul>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+            </ul>
+
+            <h3>Concepts</h3>
+            <ul>
+              <li>OOP</li>
+              <li>Basic algorithms</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <footer>
         <p class="tagline">"Always learning, always building."</p>
         <p class="copyright">&copy; 2026 Henry Umana</p>
       </footer>
-    </main>
+    </div>
   </body>
 </html>

@@ -10,41 +10,48 @@
     <meta property="og:title" content="Contact | Henry Umana" />
     <meta property="og:description" content="Get in touch with Henry Umana via the contact form." />
     <meta property="og:url" content="https://henrymumana.github.io/contact.html" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.svg" />
-    <meta property="og:image:alt" content="Stylized blue banner that reads Henry Umana" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a blue wireframe knot." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Contact | Henry Umana" />
     <meta name="twitter:description" content="Get in touch with Henry Umana via the contact form." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.svg" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg" />
     <link rel="canonical" href="https://henrymumana.github.io/contact.html" />
-    <link rel="stylesheet" href="styles.css?v=4" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   </head>
   <body>
-    <div class="background-glow" aria-hidden="true"></div>
-    <div class="grid-overlay" aria-hidden="true"></div>
-    <div class="floating-orb orb-one" aria-hidden="true"></div>
-    <div class="floating-orb orb-two" aria-hidden="true"></div>
-
-    <main class="container">
-      <header class="top-bar top-bar-right">
-        <nav aria-label="Primary navigation" class="top-nav">
-          <ul class="tabs">
-            <li><a href="https://henrymumana.github.io/">Home</a></li>
-            <li><a class="active" href="contact.html">Contact</a></li>
-          </ul>
+    <div class="container">
+      <header>
+        <a class="logo" href="./" aria-label="HU. Home">HU<span>.</span></a>
+        <nav aria-label="Primary">
+          <a href="./#courses">Courses</a>
+          <a href="./#skills">Skills</a>
+          <a class="pill" href="contact.html" aria-current="page">
+            Contact <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+          </a>
         </nav>
       </header>
 
+      <main class="contact">
+        <div>
+          <h1>Get in <span>touch.</span></h1>
+          <p class="intro">Have a question or opportunity? Send me a message.</p>
+          <div class="links">
+            <a class="pill" href="https://github.com/henrymumana" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg#github"></use></svg>
+              GitHub
+            </a>
+            <a class="pill" href="https://www.linkedin.com/in/henryumana/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg#linkedin"></use></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
 
-      <section class="hero compact-hero">
-        <h1>Contact</h1>
-        <p class="intro">Have a question or opportunity? Send me a message.</p>
-      </section>
-
-      <section class="contact card" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Contact Me</h2>
-        <p>Fill this out, and I'll get your message by email.</p>
         <form action="https://formsubmit.co/henrymumana@gmail.com" method="POST" class="contact-form">
           <input type="hidden" name="_subject" value="New message!" />
           <input type="hidden" name="_template" value="box" />
@@ -52,8 +59,8 @@
           <input type="hidden" name="_next" value="https://henrymumana.github.io/thanks.html" />
           <input type="hidden" id="replyto" name="_replyto" value="" />
 
-          <label for="name">Full Name</label>
-          <input id="name" name="name" type="text" required />
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
 
           <label for="email">Email</label>
           <input
@@ -67,22 +74,22 @@
             aria-describedby="email-help"
             required
           />
-          <small id="email-help">Please enter a valid email address (example: name@email.com).</small>
+          <small id="email-help">Use an address like name@example.com.</small>
 
-          <label for="school">School / Company (Optional)</label>
-          <input id="school" name="school_or_company" type="text" />
+          <label for="school">School or company <span>(optional)</span></label>
+          <input id="school" name="school_or_company" type="text" autocomplete="organization" />
 
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="6" required></textarea>
+          <textarea id="message" name="message" rows="5" required></textarea>
 
-          <button type="submit">Send Message</button>
+          <button type="submit">Send message <svg aria-hidden="true"><use href="icons.svg#send"></use></svg></button>
         </form>
-      </section>
+      </main>
 
-      <footer class="site-footer">
+      <footer>
         <p class="copyright">&copy; 2026 Henry Umana</p>
       </footer>
-    </main>
+    </div>
 
     <script>
       const contactForm = document.querySelector(".contact-form");
