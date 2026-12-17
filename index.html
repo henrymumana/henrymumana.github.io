@@ -10,14 +10,14 @@
     <meta property="og:title" content="Henry Umana" />
     <meta property="og:description" content="Computer Science student website, courses, skills, and contact information." />
     <meta property="og:url" content="https://henrymumana.github.io/" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a blue wireframe knot." />
+    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a pixel-art view of the Boston skyline." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Henry Umana" />
     <meta name="twitter:description" content="Computer Science student website, courses, skills, and contact information." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
     <link rel="canonical" href="https://henrymumana.github.io/" />
     <script>
       if (window.location.pathname.endsWith('/index.html')) {
@@ -26,103 +26,176 @@
       }
     </script>
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=5" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+    <script defer src="portfolio.js"></script>
   </head>
   <body>
-    <div class="container">
+    <div class="container portfolio">
       <header>
-        <a class="logo" href="./" aria-label="HU. Home">HU<span>.</span></a>
         <nav aria-label="Primary">
+          <a class="logo" href="./#home" aria-label="Henry Umana, home">
+            <img src="favicon.svg?v=3" alt="" width="38" height="38" />
+            <span>Henry Umana</span>
+          </a>
           <a href="./#courses">Courses</a>
           <a href="./#skills">Skills</a>
-          <a class="pill" href="contact.html">
-            Contact <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
-          </a>
+          <a href="./#lab">Lab</a>
+          <a class="contact-link" href="contact.html">Contact</a>
+          <a class="resume" href="contact.html?request=resume" title="Request a copy of my resume">Resume <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
         </nav>
       </header>
 
       <main id="home">
         <section class="hero" aria-labelledby="name">
-          <div>
-            <p class="greeting"><svg aria-hidden="true"><use href="icons.svg#terminal"></use></svg> Hello, I'm</p>
-            <h1 id="name">Henry <span>Umana.</span></h1>
-            <p class="intro">Computer Science student at <b>Boston University.</b></p>
+          <div class="skyline" aria-hidden="true">
+            <canvas width="900" height="360"></canvas>
+          </div>
+          <div class="welcome wrap" data-reveal>
+            <p class="greeting"><svg aria-hidden="true"><use href="icons.svg?v=2#terminal"></use></svg> <span data-type>Hello, I'm</span></p>
+            <h1 id="name" data-type>Henry <span>Umana.</span></h1>
+            <p class="intro" data-type>Computer Science student at <b>Boston University.</b></p>
             <div class="links">
               <a class="pill primary" href="contact.html">
-                Get in touch <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+                Get in touch <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
               </a>
               <a class="pill" href="https://github.com/henrymumana" target="_blank" rel="noreferrer">
-                <svg aria-hidden="true"><use href="icons.svg#github"></use></svg>
+                <svg aria-hidden="true"><use href="icons.svg?v=2#github"></use></svg>
                 GitHub
               </a>
               <a class="pill" href="https://www.linkedin.com/in/henryumana/" target="_blank" rel="noreferrer">
-                <svg aria-hidden="true"><use href="icons.svg#linkedin"></use></svg>
+                <svg aria-hidden="true"><use href="icons.svg?v=2#linkedin"></use></svg>
                 LinkedIn
               </a>
             </div>
           </div>
-          <div class="art" aria-hidden="true">
-            <canvas id="knot" width="1200" height="1040"></canvas>
+          <button class="sky" hidden type="button" aria-label="Launch a firework over Boston" title="Launch a firework"></button>
+          <div class="horizon wrap">
+            <a class="explore" href="#courses"><svg aria-hidden="true"><use href="icons.svg?v=2#down"></use></svg> Scroll to explore</a>
+            <div class="boston" hidden>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#pin"></use></svg> Boston, MA <time></time>
+              <div role="group" aria-label="Boston skyline">
+                <button type="button" aria-label="Sunset" title="Sunset" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg?v=2#sun"></use></svg></button>
+                <button type="button" aria-label="Night" title="Night" aria-pressed="true"><svg aria-hidden="true"><use href="icons.svg?v=2#moon"></use></svg></button>
+              </div>
+            </div>
           </div>
-          <script type="module" src="knot.js"></script>
+          <script type="module" src="boston.js"></script>
         </section>
 
-        <section class="cards" aria-label="Highlights">
-          <article id="courses">
-            <h2><svg aria-hidden="true"><use href="icons.svg#cap"></use></svg> Relevant courses</h2>
-            <h3>Currently taking</h3>
-            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-210/" target="_blank" rel="noreferrer">
-              <code>CS 210</code> Computer Systems
-              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+        <section class="chapter wrap" id="courses" aria-labelledby="courses-title">
+          <div class="section-title" data-reveal>
+            <h2 id="courses-title"><svg aria-hidden="true"><use href="icons.svg?v=2#cap"></use></svg> <span data-type>Courses</span></h2>
+            <p data-type>Boston University</p>
+          </div>
+          <div class="course-list">
+            <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-210/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg?v=2#chip"></use></svg>
+              <code data-type>CS 210</code>
+              <div>
+                <h3 data-type>Computer Systems</h3>
+                <p data-type>Machine code, memory and computer architecture</p>
+              </div>
+              <span class="status current" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#dot"></use></svg> In progress</span>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
             </a>
-            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-132/" target="_blank" rel="noreferrer">
-              <code>CS 132</code> Geometric Algorithms
-              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-132/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg?v=2#cube"></use></svg>
+              <code data-type>CS 132</code>
+              <div>
+                <h3 data-type>Geometric Algorithms</h3>
+                <p data-type>Vectors, matrices and transformations</p>
+              </div>
+              <span class="status current" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#dot"></use></svg> In progress</span>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
             </a>
+            <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-131/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg?v=2#nodes"></use></svg>
+              <code data-type>CS 131</code>
+              <div>
+                <h3 data-type>Combinatorial Structures</h3>
+                <p data-type>Logic, proofs and graphs</p>
+              </div>
+              <span class="status" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg> Completed</span>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
+            </a>
+            <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-112/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg?v=2#braces"></use></svg>
+              <code data-type>CS 112</code>
+              <div>
+                <h3 data-type>Introduction to Computer Science II</h3>
+                <p data-type>Data structures and algorithms in Java</p>
+              </div>
+              <span class="status" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg> Completed</span>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
+            </a>
+            <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-111/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true"><use href="icons.svg?v=2#terminal"></use></svg>
+              <code data-type>CS 111</code>
+              <div>
+                <h3 data-type>Introduction to Computer Science I</h3>
+                <p data-type>Problem solving and programming in Python</p>
+              </div>
+              <span class="status" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg> Completed</span>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
+            </a>
+          </div>
+        </section>
 
-            <h3>Completed</h3>
-            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-131/" target="_blank" rel="noreferrer">
-              <code>CS 131</code> Combinatorial Structures
-              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
-            </a>
-            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-112/" target="_blank" rel="noreferrer">
-              <code>CS 112</code> Intro to CS II
-              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
-            </a>
-            <a href="https://www.bu.edu/academics/cas/courses/cas-cs-111/" target="_blank" rel="noreferrer">
-              <code>CS 111</code> Intro to CS I
-              <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
-            </a>
-          </article>
+        <section class="chapter wrap" id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title" data-reveal><svg aria-hidden="true"><use href="icons.svg?v=2#code"></use></svg> <span data-type>Skills &amp; tools</span></h2>
+          <div class="skill-grid">
+            <article data-reveal>
+              <h3 data-type>Languages</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#python"></use></svg> <span data-type>Python</span></li>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#coffee"></use></svg> <span data-type>Java</span></li>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#c"></use></svg> <span data-type>C</span></li>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#chip"></use></svg> <span data-type>x86-64 Assembly</span></li>
+              </ul>
+            </article>
+            <article data-reveal>
+              <h3 data-type>Tools</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#git"></use></svg> <span data-type>Git</span></li>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#github"></use></svg> <span data-type>GitHub</span></li>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#vscode"></use></svg> <span data-type>VS Code</span></li>
+              </ul>
+            </article>
+            <article data-reveal>
+              <h3 data-type>Concepts</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#cube"></use></svg> <span data-type>Object-oriented programming</span></li>
+                <li><svg aria-hidden="true"><use href="icons.svg?v=2#nodes"></use></svg> <span data-type>Basic algorithms</span></li>
+              </ul>
+            </article>
+          </div>
+        </section>
 
-          <article id="skills">
-            <h2><svg aria-hidden="true"><use href="icons.svg#code"></use></svg> Skills &amp; tools</h2>
-            <h3>Languages</h3>
-            <ul>
-              <li>Python</li>
-              <li>Java</li>
-            </ul>
-
-            <h3>Tools</h3>
-            <ul>
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>VS Code</li>
-            </ul>
-
-            <h3>Concepts</h3>
-            <ul>
-              <li>OOP</li>
-              <li>Basic algorithms</li>
-            </ul>
-          </article>
+        <section class="chapter wrap" id="lab" aria-labelledby="lab-title">
+          <h2 id="lab-title" data-reveal><svg aria-hidden="true"><use href="icons.svg?v=2#flask"></use></svg> <span data-type>Algorithm lab</span></h2>
+          <div class="experiment" data-reveal>
+            <div>
+              <h3 data-type>Bubble sort</h3>
+              <p data-type>Compare two neighbors. If the left number is bigger, swap them. Each pass moves the largest remaining number to the right.</p>
+              <div class="controls" hidden>
+                <button class="pill primary" id="play" type="button">Play</button>
+                <button class="pill" id="step" type="button">Step</button>
+                <button class="pill" id="shuffle" type="button" aria-label="Shuffle numbers" title="Shuffle numbers"><svg aria-hidden="true"><use href="icons.svg?v=2#shuffle"></use></svg></button>
+              </div>
+            </div>
+            <div class="visual" hidden>
+              <ol aria-label="Current order"></ol>
+              <p id="result" role="status"></p>
+            </div>
+          </div>
+          <script type="module" src="sort.js"></script>
         </section>
       </main>
 
-      <footer>
-        <p class="tagline">"Always learning, always building."</p>
-        <p class="copyright">&copy; 2026 Henry Umana</p>
+      <footer class="wrap" data-reveal>
+        <p data-type>Always learning, always building.</p>
+        <a href="#home">Back to top <svg aria-hidden="true"><use href="icons.svg?v=2#down"></use></svg></a>
       </footer>
     </div>
   </body>

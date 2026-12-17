@@ -10,43 +10,47 @@
     <meta property="og:title" content="Contact | Henry Umana" />
     <meta property="og:description" content="Get in touch with Henry Umana via the contact form." />
     <meta property="og:url" content="https://henrymumana.github.io/contact.html" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a blue wireframe knot." />
+    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a pixel-art view of the Boston skyline." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Contact | Henry Umana" />
     <meta name="twitter:description" content="Get in touch with Henry Umana via the contact form." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
     <link rel="canonical" href="https://henrymumana.github.io/contact.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=5" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+    <script defer src="portfolio.js"></script>
   </head>
   <body>
     <div class="container">
       <header>
-        <a class="logo" href="./" aria-label="HU. Home">HU<span>.</span></a>
         <nav aria-label="Primary">
+          <a class="logo" href="./#home" aria-label="Henry Umana, home">
+            <img src="favicon.svg?v=3" alt="" width="38" height="38" />
+            <span>Henry Umana</span>
+          </a>
           <a href="./#courses">Courses</a>
           <a href="./#skills">Skills</a>
-          <a class="pill" href="contact.html" aria-current="page">
-            Contact <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
-          </a>
+          <a href="./#lab">Lab</a>
+          <a class="contact-link" href="contact.html" aria-current="page">Contact</a>
+          <a class="resume" href="contact.html?request=resume" title="Request a copy of my resume">Resume <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
         </nav>
       </header>
 
       <main class="contact">
         <div>
-          <h1>Get in <span>touch.</span></h1>
-          <p class="intro">Have a question or opportunity? Send me a message.</p>
+          <h1 data-reveal data-type>Get in <span>touch.</span></h1>
+          <p class="intro" data-reveal data-type>Have a question or opportunity? Send me a message.</p>
           <div class="links">
             <a class="pill" href="https://github.com/henrymumana" target="_blank" rel="noreferrer">
-              <svg aria-hidden="true"><use href="icons.svg#github"></use></svg>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#github"></use></svg>
               GitHub
             </a>
             <a class="pill" href="https://www.linkedin.com/in/henryumana/" target="_blank" rel="noreferrer">
-              <svg aria-hidden="true"><use href="icons.svg#linkedin"></use></svg>
+              <svg aria-hidden="true"><use href="icons.svg?v=2#linkedin"></use></svg>
               LinkedIn
             </a>
           </div>
@@ -59,10 +63,10 @@
           <input type="hidden" name="_next" value="https://henrymumana.github.io/thanks.html" />
           <input type="hidden" id="replyto" name="_replyto" value="" />
 
-          <label for="name">Full name</label>
+          <label data-reveal data-type for="name">Full name</label>
           <input id="name" name="name" type="text" autocomplete="name" required />
 
-          <label for="email">Email</label>
+          <label data-reveal data-type for="email">Email</label>
           <input
             id="email"
             name="email"
@@ -76,18 +80,18 @@
           />
           <small id="email-help">Use an address like name@example.com.</small>
 
-          <label for="school">School or company <span>(optional)</span></label>
+          <label data-reveal data-type for="school">School or company <span>(optional)</span></label>
           <input id="school" name="school_or_company" type="text" autocomplete="organization" />
 
-          <label for="message">Message</label>
+          <label data-reveal data-type for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
-          <button type="submit">Send message <svg aria-hidden="true"><use href="icons.svg#send"></use></svg></button>
+          <button class="pill primary" type="submit"><span>Send message</span> <svg aria-hidden="true"><use href="icons.svg?v=2#send"></use></svg></button>
         </form>
       </main>
 
       <footer>
-        <p class="copyright">&copy; 2026 Henry Umana</p>
+        <a href="./#home">Back to home</a>
       </footer>
     </div>
 
@@ -95,6 +99,17 @@
       const contactForm = document.querySelector(".contact-form");
       const emailField = document.querySelector("#email");
       const replyToField = document.querySelector("#replyto");
+
+      if (new URLSearchParams(location.search).get("request") === "resume") {
+        document.title = "Request a resume | Henry Umana";
+        document.querySelector(".contact-link").removeAttribute("aria-current");
+        document.querySelector(".resume").setAttribute("aria-current", "page");
+        document.querySelector("h1").innerHTML = "My <span>resume.</span>";
+        document.querySelector(".intro").textContent = "Use this form to request a copy of my resume by email.";
+        contactForm.elements._subject.value = "Resume request";
+        contactForm.elements.message.defaultValue = "Hi Henry, could you send me a copy of your resume? Thanks!";
+        contactForm.querySelector("button span").textContent = "Request resume";
+      }
 
       const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 
