@@ -15,7 +15,6 @@
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --wrap: min(1120px, 89%);
   background: var(--night);
-  scroll-padding-top: 70px;
 }
 
 * {
@@ -67,6 +66,7 @@ a:hover {
 }
 
 :focus-visible {
+  scroll-margin-top: 72px;
   outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
@@ -218,21 +218,9 @@ nav .resume:hover {
   box-shadow: inset 0 1px 0 #ffffff40, 0 5px 30px #196bff80;
 }
 
-/* Snap the homepage alone. Longer sections can grow and scroll normally. */
-.section-scroll {
-  scroll-padding-top: 0;
-  scroll-snap-type: y mandatory;
-}
-
 .portfolio main > section {
   min-height: 100vh;
   min-height: 100dvh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.portfolio :focus-visible {
-  scroll-margin-top: 72px;
 }
 
 /* Skyline */
