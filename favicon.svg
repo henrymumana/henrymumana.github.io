@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HU">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Henry Umana">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1">
-      <stop stop-color="#358aff"/>
-      <stop offset="1" stop-color="#1430c6"/>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.35" y2="1">
+      <stop stop-color="#298eff"/>
+      <stop offset="1" stop-color="#233be1"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="17" fill="url(#sky)"/>
-  <g transform="translate(6) skewX(-10)" stroke-width="8" fill="none">
-    <path stroke="#92efff" d="M32 15v25a9 9 0 0 0 18 0V15"/>
-    <path stroke="white" d="M14 15v34m0-18h18m0-16v25"/>
-  </g>
+  <path fill="url(#blue)" d="M6 59V5h15v23q5-7 15-7c12 0 18 7 18 20v18H39V42q0-9-8-9-10 0-10 11v15z"/>
+  <path fill="#139bff" d="M49 0q2 10 13 12-11 2-13 12-2-10-13-12Q47 10 49 0"/>
 </svg>
