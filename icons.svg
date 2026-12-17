@@ -27,15 +27,6 @@
   <symbol id="down" viewBox="0 0 24 24">
     <path d="M12 3v17m-7-7 7 7 7-7"/>
   </symbol>
-  <symbol id="pin" viewBox="0 0 24 24">
-    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0z"/>
-  </symbol>
-  <symbol id="sun" viewBox="0 0 24 24">
-    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0z"/>
-  </symbol>
-  <symbol id="moon" viewBox="0 0 24 24">
-    <path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11z"/>
-  </symbol>
   <symbol id="chip" viewBox="0 0 24 24">
     <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>
   </symbol>

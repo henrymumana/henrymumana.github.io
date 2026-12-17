@@ -1,20 +1,16 @@
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const nav = document.querySelector("nav");
 const skyline = document.querySelector(".skyline");
-const sections = [...document.querySelectorAll(".chapter")];
-const links = sections.map(section => nav.querySelector(`a[href="./#${section.id}"]`));
+const sections = [...document.querySelectorAll(".portfolio main > section")];
+const links = sections.slice(1).map(section => nav.querySelector(`a[href="./#${section.id}"]`));
+
+function currentSection() {
+  return sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 2);
+}
 
 function followScroll() {
-  // Keep the current section selected even if the final anchor can't reach the top.
-  const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const threshold = Math.max(120, Math.min(260, innerHeight * 0.28));
-  let active = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
-  if (bottom) {
-    const requested = sections.findIndex(section =>
-      location.hash === "#" + section.id && section.getBoundingClientRect().top >= 80
-    );
-    active = requested < 0 ? sections.length - 1 : requested;
-  }
-  nav.classList.toggle("expanded", window.scrollY > 86);
+  const active = currentSection() - 1;
+  nav.classList.toggle("expanded", active >= 0);
   skyline.style.setProperty("--sky-drift", Math.min(window.scrollY * 0.09, 60) + "px");
   links.forEach((link, i) => {
     if (i === active && !link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
@@ -23,6 +19,55 @@ function followScroll() {
 }
 
 if (sections.length) {
+  // A wheel notch can fall short of a snap point. Treat the momentum from
+  // a single trackpad flick as part of the same step, even on a long flick.
+  let lastWheel = -Infinity;
+  let lastStep = -Infinity;
+  let distance = 0;
+  let stepped = false;
+  window.addEventListener("wheel", event => {
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
+    event.preventDefault();
+    // A brief pause while the browser is still animating isn't a new gesture.
+    const settled = reduced.matches || event.timeStamp - lastStep > 550;
+    const pause = reduced.matches ? 180 : 350;
+    if (settled && event.timeStamp - lastWheel > pause) {
+      stepped = false;
+      distance = 0;
+    }
+    lastWheel = event.timeStamp;
+    if (stepped) return;
+
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const delta = event.deltaY * unit;
+    const index = currentSection();
+    const { top, bottom } = sections[index].getBoundingClientRect();
+
+    // Keep every row reachable on short screens and at high zoom.
+    const remaining = delta > 0 ? bottom - innerHeight : -top;
+    if (remaining > 1) {
+      stepped = Math.abs(delta) >= remaining;
+      const move = Math.sign(delta) * Math.min(remaining, Math.abs(delta));
+      window.scrollTo({ top: scrollY + move, behavior: "instant" });
+      return;
+    }
+
+    distance += delta;
+    if (Math.abs(distance) < 20) return;
+    const next = sections[index + Math.sign(distance)];
+    if (!next) {
+      distance = 0;
+      return;
+    }
+    stepped = true;
+    lastStep = event.timeStamp;
+    next.scrollIntoView({
+      block: distance > 0 ? "start" : "end",
+    });
+  }, { passive: false });
+
   // Scroll within the current page while keeping the homepage URL clean.
   const home = document.querySelector('link[rel="canonical"]').href;
   document.querySelectorAll(`a[href="${home}"]`).forEach(link => {
@@ -88,7 +133,6 @@ function typeIn(element, delay, speed, showCaret) {
   return duration;
 }
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function reveal(group, delay) {
   if (reduced.matches || group.matches(":focus-within")) return;
   const welcome = group.classList.contains("welcome");

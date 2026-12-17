@@ -1,6 +1,5 @@
-// A pixel-art view of Back Bay across the Charles. Reuse the same seed so
-// changing the light never moves a building or a cloud.
-function paintBoston(canvas, sunset, windows) {
+// Back Bay across the Charles at night. Keep the skyline the same on each visit.
+function paintBoston(canvas, windows) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width, height } = canvas;
@@ -33,25 +32,23 @@ function paintBoston(canvas, sunset, windows) {
   }
 
   // Sky, stars and the illuminated edges of clouds.
-  box(0, 0, width, height, gradient(0, shore, sunset
-    ? ["#0a1538", "#303c87", "#a366aa", "#ff9478", "#ffda8a"]
-    : ["#040d28", "#0a2462", "#1244a1", "#227de6", "#80cdff"]));
+  box(0, 0, width, height, gradient(0, shore, ["#040d28", "#0a2462", "#1244a1", "#227de6", "#80cdff"]));
   for (let i = 0; i < 440; i++) {
     const x = random() * width;
     const y = random() * 189;
-    ctx.globalAlpha = (0.25 + random() * 0.75) * (sunset ? 0.3 : 1);
+    ctx.globalAlpha = 0.25 + random() * 0.75;
     if (i % 23 === 0) star(x, y, "#fff");
     else box(x, y, 1, 1, "#c3e6ff");
   }
   ctx.globalAlpha = 1;
   const cx = 452;
-  const cy = sunset ? 150 : 89;
-  glow(cx, cy, 89, sunset ? "#ffb269d0" : "#429dff88");
-  glow(cx, cy, 32, sunset ? "#ffe187aa" : "#77d7ff77");
+  const cy = 89;
+  glow(cx, cy, 89, "#429dff88");
+  glow(cx, cy, 32, "#77d7ff77");
   for (let y = -18; y <= 18; y++) {
     for (let x = -18; x <= 18; x++) {
-      if (sunset ? x*x + y*y < 320 : x*x + y*y < 210 && (x-6)**2 + (y+5)**2 > 170) {
-        box(cx + x, cy + y, 1, 1, sunset ? "#fff2ae" : "#e6fbff");
+      if (x*x + y*y < 210 && (x-6)**2 + (y+5)**2 > 170) {
+        box(cx + x, cy + y, 1, 1, "#e6fbff");
       }
     }
   }
@@ -60,21 +57,19 @@ function paintBoston(canvas, sunset, windows) {
     const x = random() * width;
     const y = 101 + random() * 113;
     const size = 14 + random() * 68;
-    const shade = sunset ? "#562d77" : "#08298c";
-    const rim = sunset ? "#ffd296" : "#7cceff";
     for (let j = 0; j < size; j++) {
       const thickness = Math.sin(Math.PI * j / size);
       const h = Math.round((3 + Math.sin(j / 7) + random() * 2) * thickness);
       const level = y - j * 0.07;
-      box(x+j, level-h, 1, h+1, shade + "42");
-      if (random() < 0.8) box(x+j, level, 1, 1, rim + "75");
+      box(x+j, level-h, 1, h+1, "#08298c42");
+      if (random() < 0.8) box(x+j, level, 1, 1, "#7cceff75");
     }
   }
 
   // Far blocks, spires and windows.
   const dark = "#071637";
-  const side = sunset ? "#382356" : "#142b68";
-  const glass = sunset ? "#805481" : "#20559f";
+  const side = "#142b68";
+  const glass = "#20559f";
   const lights = ["#ffcb84", "#ffe8a4", "#72d6ff", "#96dafe", "#4579e7"];
   function tower(x, y, w, face, shadow, spacing = 4) {
     // Also cache the unlit windows, masking out buildings behind this one.
@@ -99,8 +94,8 @@ function paintBoston(canvas, sunset, windows) {
   }
   for (let x = 0; x < width; x += 9) {
     const y = 198 + Math.floor(random() * 30);
-    box(x, y, 13, shore-y, sunset ? "#9c577e" : "#3879c5");
-    box(x+4, y-3, 7, 3, sunset ? "#93517b" : "#3674bf");
+    box(x, y, 13, shore-y, "#3879c5");
+    box(x+4, y-3, 7, 3, "#3674bf");
   }
   for (let x = 0; x < width; x += 14) {
     tower(x, 174 + Math.floor(random() * 59), 18, glass, side);
@@ -191,46 +186,15 @@ function paintBoston(canvas, sunset, windows) {
 }
 
 const canvas = document.querySelector(".skyline canvas");
-const panel = document.querySelector(".boston");
-const clock = panel.querySelector("time");
-const time = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/New_York", hour: "numeric", minute: "2-digit",
-});
-
-function tick() {
-  clock.textContent = time.format(new Date());
-  setTimeout(tick, 60000 - Date.now() % 60000);
-}
-
 const windowMap = canvas.cloneNode();
-paintBoston(canvas, false, windowMap.getContext("2d"));
-tick();
-panel.hidden = false;
-// Render each view just once. Fade the sunset layer over the night scene.
-const dusk = canvas.cloneNode();
-dusk.className = "dusk";
-dusk.style.opacity = 0;
-canvas.after(dusk);
-let rendered = false;
-const modes = panel.querySelectorAll("button");
-modes.forEach((mode) => {
-  mode.addEventListener("click", () => {
-    if (mode.getAttribute("aria-pressed") === "true") return;
-    modes.forEach((item) => item.setAttribute("aria-pressed", item === mode));
-    if (!rendered) {
-      paintBoston(dusk, true);
-      rendered = true;
-    }
-    dusk.style.opacity = mode === modes[0] ? 1 : 0;
-  });
-});
+paintBoston(canvas, windowMap.getContext("2d"));
 
 const sky = document.querySelector(".sky");
 sky.hidden = false;
 
 // The lights share the skyline's coordinate system, including its scroll offset.
 const overlay = canvas.cloneNode();
-dusk.after(overlay);
+canvas.after(overlay);
 const lights = overlay.getContext("2d");
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 let frame;
