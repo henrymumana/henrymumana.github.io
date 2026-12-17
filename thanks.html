@@ -10,45 +10,46 @@
     <meta property="og:title" content="Thank You | Henry Umana" />
     <meta property="og:description" content="Confirmation page for successful contact form submissions." />
     <meta property="og:url" content="https://henrymumana.github.io/thanks.html" />
-    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta property="og:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a blue wireframe knot." />
+    <meta property="og:image:alt" content="Henry Umana, Computer Science student at Boston University, beside a pixel-art view of the Boston skyline." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Thank You | Henry Umana" />
     <meta name="twitter:description" content="Confirmation page for successful contact form submissions." />
-    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg" />
+    <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=2" />
     <link rel="canonical" href="https://henrymumana.github.io/thanks.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=5" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+    <script defer src="portfolio.js"></script>
   </head>
   <body>
     <div class="container" id="thanks-content" hidden>
       <header>
-        <a class="logo" href="./" aria-label="HU. Home">HU<span>.</span></a>
         <nav aria-label="Primary">
+          <a class="logo" href="./#home" aria-label="Henry Umana, home">
+            <img src="favicon.svg?v=3" alt="" width="38" height="38" />
+            <span>Henry Umana</span>
+          </a>
           <a href="./#courses">Courses</a>
           <a href="./#skills">Skills</a>
-          <a class="pill" href="contact.html">
-            Contact <svg aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
-          </a>
+          <a href="./#lab">Lab</a>
+          <a class="contact-link" href="contact.html">Contact</a>
+          <a class="resume" href="contact.html?request=resume" title="Request a copy of my resume">Resume <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
         </nav>
       </header>
 
       <main class="thanks">
-        <svg aria-hidden="true"><use href="icons.svg#check"></use></svg>
-        <h1>Thank <span>you!</span></h1>
-        <p class="intro">I received your message and will get back to you soon.</p>
+        <svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg>
+        <h1 data-reveal data-type>Thank <span>you!</span></h1>
+        <p class="intro" data-reveal data-type>I received your message and will get back to you soon.</p>
         <div class="links">
           <a class="pill primary" href="./">Return home</a>
           <a class="pill" href="contact.html">Send another message</a>
         </div>
       </main>
 
-      <footer>
-        <p class="copyright">&copy; 2026 Henry Umana</p>
-      </footer>
     </div>
 
     <script>
