@@ -15,7 +15,7 @@ Click a lamp along the Charles. The lights go out in both directions, and their 
 - Skim the water to send ripples toward the sailboat.
 - Click elsewhere in the scene to launch a firework.
 
-On a phone, tap to explore. Press **Tab** to reach the keyboard controls for fireworks and lights.
+On a phone, tap the moon, stars, buildings, sign, or water to explore without launching fireworks. Tap an empty patch of sky to set one off. Press **Tab** to reach the keyboard controls for fireworks and lights.
 
 ## Behind the scenes
 
@@ -23,4 +23,4 @@ The site runs on GitHub Pages with HTML, CSS, and vanilla JavaScript.
 
 - [`boston.js`](boston.js) draws the city on a canvas and mirrors it into the river one row of pixels at a time.
 - [`portfolio.js`](portfolio.js) replays the typing effect as you scroll. With reduced motion enabled, the text appears immediately.
-- [`contact.js`](contact.js) sends messages through FormSubmit and offers a prefilled email draft if confirmation takes too long.
+- The [contact form](contact.html) posts directly to FormSubmit, which redirects to the thank-you page after submission. [`contact.js`](contact.js) adds the sender’s name to the subject and copies the draft into the direct email link.

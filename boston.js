@@ -8,6 +8,7 @@ const moon = { x: 452, y: 89 };
 const sign = { x: 585, y: 142 };
 const dipper = [[558, 62], [569, 54], [581, 55], [593, 62], [618, 55], [615, 71], [599, 74]];
 const stars = [];
+const buildings = new Path2D();
 
 function halo(ctx, x, y, r, color) {
   const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -203,6 +204,8 @@ function paintBoston(canvas, windows) {
   const glass = "#20559f";
   const lights = ["#ffcb84", "#ffe8a4", "#72d6ff", "#96dafe", "#4579e7"];
   function tower(x, y, w, face, shadow, spacing = 4) {
+    // Follow the actual skyline for touch, allowing room for the rooftops.
+    buildings.rect(x - 5, y - 14, w + 10, shore - y + 14);
     // Also cache the unlit windows, masking out buildings behind this one.
     windows?.clearRect(x, y, w, shore-y);
     box(x, y, w, shore-y, face);
@@ -619,6 +622,15 @@ motion.addEventListener("change", () => {
   fireworks.replaceChildren();
 });
 
+// A tap on the artwork takes the place of hovering with a mouse.
+function touchesFeature(point, sky) {
+  const { x, y } = point;
+  const starRadius = Math.max(8, 8 * height / sky.height);
+  return features.some(feature => feature.inside(point)) ||
+    lights.isPointInPath(buildings, x, y) ||
+    stars.some(([sx, sy]) => Math.hypot(sx - x, sy - y) < starRadius);
+}
+
 // Let clicks bubble from the entire scene, keeping links and text selection native.
 hero.addEventListener("click", event => {
   if (event.target.closest("a")) return;
@@ -629,25 +641,34 @@ hero.addEventListener("click", event => {
   }
   const keyboard = event.target === launch;
   if (!keyboard && !window.getSelection().isCollapsed) return;
+  const touch = event.pointerType === "touch" ||
+    (!event.pointerType && matchMedia("(pointer: coarse)").matches);
   const tap = scenePoint(event, sky);
+  const inScene = !keyboard && tap.x >= 0 && tap.x < width && tap.y >= 0 && tap.y < height;
   // Keep the hit area easy to tap even when the skyline is scaled down.
   const nearLamps = Math.abs(tap.y - lampY) <= Math.max(12, 20 * height / sky.height);
-  if (!keyboard && nearLamps && tap.x >= 0 && tap.x < width) {
+  if (inScene && nearLamps && (!touch || tap.y < shore)) {
     toggleLamps(tap.x);
     return;
   }
   if (!motion.matches) return;
-  const scene = fireworks.getBoundingClientRect();
-  const x = (keyboard ? sky.left + sky.width * 0.55 : event.clientX) - scene.left;
-  const y = (keyboard ? sky.top + sky.height * 0.24 : event.clientY) - scene.top;
-  if (!keyboard && !hover) {
-    if (tap.x >= 0 && tap.x < width && tap.y >= shore && tap.y < height) {
+  if (inScene && (touch || !hover)) {
+    if (touch) hover = null;
+    if (tap.y >= shore) {
       if (skyPoint) setSky(null);
       waves.push({ x: tap.x, y: tap.y - shore, start: performance.now() });
-    } else if (tap.y >= 0 && tap.y < shore && (event.pointerType === "touch" || !skyPoint)) {
+      if (touch) return;
+    } else if (touch && touchesFeature(tap, sky)) {
+      setSky(tap, true);
+      return;
+    } else if (!touch && !skyPoint) {
       setSky(tap, true);
     }
   }
+
+  const scene = fireworks.getBoundingClientRect();
+  const x = (keyboard ? sky.left + sky.width * 0.55 : event.clientX) - scene.left;
+  const y = (keyboard ? sky.top + sky.height * 0.24 : event.clientY) - scene.top;
 
   // Retire the oldest sparks first so rapid taps always get a new burst.
   while (fireworks.childElementCount > 80) fireworks.firstElementChild.remove();
