@@ -226,6 +226,8 @@ nav .resume:hover {
 /* Skyline */
 .hero {
   isolation: isolate;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   display: grid;
   align-items: center;
@@ -659,40 +661,24 @@ small {
     translate: 0 var(--sky-drift, 0px);
   }
 
-  .sky {
+  /* The scene handles pointer input. Tab reveals its keyboard control. */
+  .launch-firework {
     position: absolute;
-    inset: 12% 0 12% 55%;
-    cursor: crosshair;
-    -webkit-appearance: none;
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
+    right: 6%;
+    bottom: 84px;
+    cursor: default;
   }
 
-  /* Mark the keyboard launch point without outlining the whole sky. */
-  .sky:focus-visible {
-    outline: none;
-  }
-
-  .sky:focus-visible::after {
-    content: "✦";
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    font-size: 22px;
-    color: white;
-    background: var(--night);
-    border-radius: 50%;
-    outline: 3px solid var(--blue);
-    outline-offset: 2px;
+  .launch-firework:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .fireworks {
     position: absolute;
+    z-index: -1;
     inset: 0;
+    overflow: hidden;
     pointer-events: none;
   }
 
@@ -714,7 +700,7 @@ small {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky, .fireworks {
+  .launch-firework, .fireworks {
     display: none;
   }
 }
@@ -803,11 +789,6 @@ small {
     left: 50%;
     height: var(--sky-height);
     mask-image: linear-gradient(transparent, black 18%);
-  }
-
-  .sky {
-    inset: auto 0 76px;
-    height: calc(var(--sky-height) * 0.87 - 76px);
   }
 
   .skyline::after {

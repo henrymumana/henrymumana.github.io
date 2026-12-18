@@ -4,7 +4,7 @@
 
 I’m Henry Umana, a computer science student at Boston University. My portfolio covers my coursework, the languages I’m learning, and the tools I use.
 
-**Try the skyline.** Move your pointer over the buildings to light up windows and watch the reflections ripple across the Charles. Click or tap the sky to launch a firework.
+**Try the skyline.** Hover over the buildings to light up windows, or skim the Charles to send ripples through the reflections. Click or tap anywhere in the opening scene to launch a firework.
 
 ## Behind the scenes
 

@@ -1,9 +1,11 @@
+const shore = 250;
+const boat = 470;
+
 // Back Bay across the Charles at night. Keep the skyline the same on each visit.
 function paintBoston(canvas, windows) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width, height } = canvas;
-  const shore = 250;
   let seed = 129;
   function random() {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
@@ -172,99 +174,180 @@ function paintBoston(canvas, windows) {
   }
   ctx.globalAlpha = 1;
 
-  // A small sailboat on the Charles.
-  const boat = 470;
-  for (let i = 0; i < 26; i++) {
-    const w = Math.floor(i*0.46);
-    box(boat-w, 250+i, w, 1, "#bcd7ff");
-    if (i > 6) box(boat+2, 250+i, w-2, 1, "#7898e9");
-  }
-  box(boat, 248, 1, 30, dark);
-  box(boat-14, 277, 28, 2, dark);
-  box(boat-11, 279, 21, 2, dark);
+  // The boat's reflection moves with the water, independently of the hull.
   for (let i = 0; i < 15; i++) box(boat-8+random()*12, 282+i*2, 6, 1, "#accfff5c");
 }
 
-const canvas = document.querySelector(".skyline canvas");
+const hero = document.querySelector(".hero");
+const launch = hero.querySelector(".launch-firework");
+const fireworks = hero.querySelector(".fireworks");
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+const canvas = hero.querySelector("canvas");
+const { width, height } = canvas;
 const windowMap = canvas.cloneNode();
 paintBoston(canvas, windowMap.getContext("2d"));
+launch.hidden = false;
 
-const sky = document.querySelector(".sky");
-const fireworks = document.querySelector(".fireworks");
-sky.hidden = false;
-
-// The lights share the skyline's coordinate system, including its scroll offset.
+// A stationary layer of windows only lights up where there are buildings.
 const overlay = canvas.cloneNode();
 canvas.after(overlay);
 const lights = overlay.getContext("2d");
-const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-let frame;
-let pointer;
+let windowsLit = false;
 
-function illuminate(now) {
-  const { left, top, width, height } = overlay.getBoundingClientRect();
-  const x = (pointer.clientX - left) * overlay.width / width;
-  const y = (pointer.clientY - top) * overlay.height / height;
-  lights.clearRect(0, 0, overlay.width, overlay.height);
-
-  // Reveal a patch of windows and cast a column of light on the Charles.
+function lightWindows(x, y) {
+  windowsLit = true;
   lights.drawImage(windowMap, 0, 0);
-  const mask = lights.createRadialGradient(x, y, 10, x, y, 65);
+  const mask = lights.createRadialGradient(x, y, 8, x, y, 55);
   mask.addColorStop(0, "#fff");
   mask.addColorStop(1, "#fff0");
   lights.globalCompositeOperation = "destination-in";
   lights.fillStyle = mask;
-  lights.fillRect(0, 0, overlay.width, overlay.height);
+  lights.fillRect(0, 0, width, shore);
   lights.globalCompositeOperation = "source-over";
-  lights.globalAlpha = 0.32;
-  lights.fillRect(x - 65, y - 65, 130, 130);
-
-  const t = now / 1000;
-  for (let i = 0; i < 56; i++) {
-    const offset = Math.sin(i * 87 + t * 1.4) * (6 + i * 0.38);
-    lights.globalAlpha = (1 - i / 56) * (0.55 + 0.4 * Math.sin(i + t * 4));
-    lights.fillStyle = i % 3 ? "#ffdf92" : "#cbfaff";
-    lights.fillRect(Math.round(x + offset) - 3, 251 + i, 2 + i % 7, 1);
-  }
-
-  // Little four-point glints echo the star in the logo.
-  lights.fillStyle = "#e9fcff";
-  for (let i = 0; i < 13; i++) {
-    const angle = i * 2.4 + t * 0.22;
-    const radius = 9 + i * 2.8;
-    const sx = Math.round(x + Math.cos(angle) * radius);
-    const sy = Math.round(y + Math.sin(angle) * radius);
-    lights.globalAlpha = 0.55 + 0.45 * Math.sin(3 * t + 2 * i);
-    const size = i % 3 ? 1 : 2;
-    lights.fillRect(sx - size, sy, 2 * size + 1, 1);
-    lights.fillRect(sx, sy - size, 1, 2 * size + 1);
-  }
-  lights.globalAlpha = 1;
-  frame = requestAnimationFrame(illuminate);
 }
 
-function dim() {
-  cancelAnimationFrame(frame);
+// Sample the original reflections each frame so waves never smear the pixel art.
+const city = canvas.getContext("2d");
+const river = city.getImageData(0, shore, width, height - shore);
+const pixels = new Uint32Array(river.data.buffer);
+const still = pixels.slice();
+const waves = [];
+const lifetime = 1600;
+let hover;
+let frame;
+
+function drawBoat(lift) {
+  city.save();
+  city.translate(boat, shore + lift);
+  for (let i = 0; i < 26; i++) {
+    const w = Math.floor(i * 0.46);
+    city.fillStyle = "#bcd7ff";
+    city.fillRect(-w, i, w, 1);
+    if (i > 6) {
+      city.fillStyle = "#7898e9";
+      city.fillRect(2, i, w - 2, 1);
+    }
+  }
+  city.fillStyle = "#071637";
+  city.fillRect(0, -2 - lift, 1, 30 + lift);
+  city.fillRect(-14, 27, 28, 2);
+  city.fillRect(-11, 29, 21, 2);
+  city.restore();
+}
+drawBoat(0);
+
+// Perspective flattens each circular wave into an ellipse on the Charles.
+function ripple({ x, y, start }, now) {
+  const age = (now - start) / lifetime;
+  const radius = 96 * age;
+  function crest(distance) {
+    const d = radius - distance;
+    if (d <= 0 || d >= 42) return 0;
+    return Math.sin(d * 0.42) * (1 - d / 42) * (1 - age);
+  }
+  const top = Math.max(0, Math.floor(y - radius / 3));
+  const bottom = Math.min(river.height - 1, Math.ceil(y + radius / 3));
+  const left = Math.max(0, Math.floor(x - radius));
+  const right = Math.min(width - 1, Math.ceil(x + radius));
+
+  for (let row = top; row <= bottom; row++) {
+    const dy = (row - y) * 3;
+    for (let col = left; col <= right; col++) {
+      const dx = col - x;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const wave = crest(distance);
+      if (!wave || !distance) continue;
+      const u = col + Math.round(5 * wave * dx / distance);
+      const v = row + Math.round(2 * wave * dy / distance);
+      if (u < 0 || u >= width || v < 0 || v >= river.height) continue;
+
+      // Displace the reflection and catch a little moonlight at the crest.
+      const i = row * width + col;
+      pixels[i] = still[v * width + u];
+      if (wave > 0) {
+        river.data[i * 4] += 38 * wave;
+        river.data[i * 4 + 1] += 68 * wave;
+        river.data[i * 4 + 2] += 90 * wave;
+      }
+    }
+  }
+  return crest(Math.hypot(boat - x, (28 - y) * 3));
+}
+
+function animateRiver(now) {
   frame = null;
-  lights.clearRect(0, 0, overlay.width, overlay.height);
+  while (waves.length && now - waves[0].start >= lifetime) waves.shift();
+  if (hover) {
+    const last = waves.at(-1);
+    const moving = last && Math.hypot(hover.x - last.x, hover.y - last.y) > 14;
+    if (!last || now - last.start > (moving ? 150 : 950)) {
+      waves.push({ ...hover, start: now });
+    }
+  }
+  pixels.set(still);
+  let lift = 0;
+  for (const wave of waves) lift += ripple(wave, now);
+  city.putImageData(river, 0, shore);
+  drawBoat(Math.round(-2 * Math.max(-1, Math.min(1, lift))));
+  if (waves.length) frame = requestAnimationFrame(animateRiver);
 }
 
-sky.addEventListener("pointermove", event => {
-  if (event.pointerType === "touch" || !motion.matches) return;
-  pointer = event;
-  frame ??= requestAnimationFrame(illuminate);
-});
-sky.addEventListener("pointerleave", dim);
-sky.addEventListener("pointercancel", dim);
-motion.addEventListener("change", dim);
+function leaveScene() {
+  hover = null;
+  if (windowsLit) {
+    lights.clearRect(0, 0, width, shore);
+    windowsLit = false;
+  }
+}
 
-// Render across the full skyline so sparks can travel beyond the tap target.
-sky.addEventListener("click", event => {
-  if (!motion.matches || fireworks.childElementCount >= 120) return;
+function scenePoint(event, rect = canvas.getBoundingClientRect()) {
+  return {
+    x: (event.clientX - rect.left) * width / rect.width,
+    y: (event.clientY - rect.top) * height / rect.height,
+  };
+}
+
+hero.addEventListener("pointermove", event => {
+  leaveScene();
+  if (!motion.matches || event.pointerType === "touch" || event.target.closest("a, button")) return;
+  const { x, y } = scenePoint(event);
+  if (x < 0 || x >= width || y < 0 || y >= height) return;
+  if (y >= shore) {
+    hover = { x, y: y - shore };
+    frame ??= requestAnimationFrame(animateRiver);
+  } else if (y > 100) {
+    lightWindows(x, y);
+  }
+});
+hero.addEventListener("pointerleave", leaveScene);
+hero.addEventListener("pointercancel", leaveScene);
+window.addEventListener("scroll", leaveScene, { passive: true });
+window.addEventListener("blur", leaveScene);
+motion.addEventListener("change", () => {
+  leaveScene();
+  waves.length = 0;
+  fireworks.replaceChildren();
+});
+
+// Let clicks bubble from the entire scene, keeping links and text selection native.
+hero.addEventListener("click", event => {
+  if (!motion.matches || event.target.closest("a")) return;
+  const keyboard = event.target === launch;
+  if (!keyboard && !window.getSelection().isCollapsed) return;
   const scene = fireworks.getBoundingClientRect();
-  const target = sky.getBoundingClientRect();
-  const x = (event.detail ? event.clientX : target.left + target.width / 2) - scene.left;
-  const y = (event.detail ? event.clientY : target.top + target.height / 2) - scene.top;
+  const sky = canvas.getBoundingClientRect();
+  const x = (keyboard ? sky.left + sky.width * 0.55 : event.clientX) - scene.left;
+  const y = (keyboard ? sky.top + sky.height * 0.24 : event.clientY) - scene.top;
+  if (!keyboard && !hover) {
+    const tap = scenePoint(event, sky);
+    if (tap.x >= 0 && tap.x < width && tap.y >= shore && tap.y < height) {
+      waves.push({ x: tap.x, y: tap.y - shore, start: performance.now() });
+      frame ??= requestAnimationFrame(animateRiver);
+    }
+  }
+
+  // Retire the oldest sparks first so rapid taps always get a new burst.
+  while (fireworks.childElementCount > 80) fireworks.firstElementChild.remove();
   const color = ["#8eeaff", "#ffd492", "#efb2ff"][Math.floor(Math.random() * 3)];
   for (let i = 0; i < 40; i++) {
     const spark = document.createElement("span");
