@@ -39,9 +39,6 @@
   <symbol id="braces" viewBox="0 0 24 24">
     <path d="M9 3Q6 3 6 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M15 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3"/>
   </symbol>
-  <symbol id="dot" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="5" fill="currentColor"/>
-  </symbol>
   <symbol id="coffee" viewBox="0 0 24 24">
     <path stroke="#ff926b" d="M12 1c0 3-6 3-2 7m5-4q-4 2-2 4"/>
     <path d="M5 11h12l-2 7Q10 20 7 18zM17 12q6-3 3 2l-2 1M3 20q6 3 16 0"/>

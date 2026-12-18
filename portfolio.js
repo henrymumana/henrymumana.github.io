@@ -32,7 +32,7 @@ if (sections.length) {
   window.addEventListener("hashchange", followScroll);
 }
 
-// Measure each character in place. Clipping keeps the final line breaks, links
+// Measure each character in place. Clipping keeps the final line breaks, links,
 // and screen reader text intact throughout the typewriter effect.
 function typeIn(element, delay, speed, showCaret) {
   const bounds = element.getBoundingClientRect();

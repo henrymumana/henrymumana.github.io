@@ -468,14 +468,6 @@ h3 {
   gap: 7px;
 }
 
-.status.current {
-  color: #87d7ff;
-}
-
-.status.current svg {
-  filter: drop-shadow(0 0 5px #42aeff);
-}
-
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -670,14 +662,42 @@ small {
   .sky {
     position: absolute;
     inset: 12% 0 12% 55%;
-    overflow: hidden;
     cursor: crosshair;
-    outline-offset: -4px;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .sky span {
+  /* Mark the keyboard launch point without outlining the whole sky. */
+  .sky:focus-visible {
+    outline: none;
+  }
+
+  .sky:focus-visible::after {
+    content: "✦";
     position: absolute;
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    color: white;
+    background: var(--night);
+    border-radius: 50%;
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .fireworks {
+    position: absolute;
+    inset: 0;
     pointer-events: none;
+  }
+
+  .fireworks span {
+    position: absolute;
     width: 4px;
     height: 4px;
     background: currentColor;
@@ -694,7 +714,7 @@ small {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky {
+  .sky, .fireworks {
     display: none;
   }
 }

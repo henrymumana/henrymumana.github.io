@@ -32,7 +32,7 @@
       window.addEventListener("hashchange", normalizeHome);
     </script>
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
     <script defer src="portfolio.js?v=4"></script>
   </head>
@@ -55,6 +55,7 @@
         <section class="hero" aria-labelledby="name">
           <div class="skyline" aria-hidden="true">
             <canvas width="900" height="360"></canvas>
+            <div class="fireworks"></div>
           </div>
           <div class="welcome wrap" data-reveal>
             <p class="greeting"><svg aria-hidden="true"><use href="icons.svg?v=2#terminal"></use></svg> <span data-type>Hello, I'm</span></p>
@@ -74,11 +75,11 @@
               </a>
             </div>
           </div>
-          <button class="sky" hidden type="button" aria-label="Launch a firework over Boston" title="Launch a firework"></button>
+          <button class="sky" hidden type="button" aria-label="Launch a firework over Boston"></button>
           <a class="explore" href="#courses">
             <svg aria-hidden="true"><use href="icons.svg?v=2#down"></use></svg> Scroll to explore
           </a>
-          <script type="module" src="boston.js?v=3"></script>
+          <script type="module" src="boston.js?v=4"></script>
         </section>
 
         <section class="chapter wrap" id="courses" aria-labelledby="courses-title">
@@ -92,9 +93,9 @@
               <code data-type>CS 210</code>
               <div>
                 <h3 data-type>Computer Systems</h3>
-                <p data-type>Machine code, memory and computer architecture</p>
+                <p data-type>Machine code, memory, and computer architecture</p>
               </div>
-              <span class="status current" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#dot"></use></svg> In progress</span>
+              <span class="status" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg> Completed</span>
               <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
             </a>
             <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-132/" target="_blank" rel="noreferrer">
@@ -102,9 +103,9 @@
               <code data-type>CS 132</code>
               <div>
                 <h3 data-type>Geometric Algorithms</h3>
-                <p data-type>Vectors, matrices and transformations</p>
+                <p data-type>Vectors, matrices, and transformations</p>
               </div>
-              <span class="status current" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#dot"></use></svg> In progress</span>
+              <span class="status" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg> Completed</span>
               <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>
             </a>
             <a data-reveal href="https://www.bu.edu/academics/cas/courses/cas-cs-131/" target="_blank" rel="noreferrer">
@@ -112,7 +113,7 @@
               <code data-type>CS 131</code>
               <div>
                 <h3 data-type>Combinatorial Structures</h3>
-                <p data-type>Logic, proofs and graphs</p>
+                <p data-type>Logic, proofs, and graphs</p>
               </div>
               <span class="status" data-type><svg aria-hidden="true"><use href="icons.svg?v=2#check"></use></svg> Completed</span>
               <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg>

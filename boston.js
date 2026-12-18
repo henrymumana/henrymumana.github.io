@@ -31,7 +31,7 @@ function paintBoston(canvas, windows) {
     glow(x, y, 5, "#91d4ff80");
   }
 
-  // Sky, stars and the illuminated edges of clouds.
+  // Sky, stars, and the illuminated edges of clouds.
   box(0, 0, width, height, gradient(0, shore, ["#040d28", "#0a2462", "#1244a1", "#227de6", "#80cdff"]));
   for (let i = 0; i < 440; i++) {
     const x = random() * width;
@@ -66,7 +66,7 @@ function paintBoston(canvas, windows) {
     }
   }
 
-  // Far blocks, spires and windows.
+  // Far blocks, spires, and windows.
   const dark = "#071637";
   const side = "#142b68";
   const glass = "#20559f";
@@ -142,7 +142,7 @@ function paintBoston(canvas, windows) {
     tower(x, y, 18, side, dark);
   }
 
-  // Trees, the riverbank and a line of street lamps.
+  // Trees, the riverbank, and a line of street lamps.
   box(0, 241, width, 9, "#040d27");
   for (let x = 0; x < width; x++) {
     const tree = Math.round(4 + 3 * sinWave(x) + 5 * random());
@@ -190,6 +190,7 @@ const windowMap = canvas.cloneNode();
 paintBoston(canvas, windowMap.getContext("2d"));
 
 const sky = document.querySelector(".sky");
+const fireworks = document.querySelector(".fireworks");
 sky.hidden = false;
 
 // The lights share the skyline's coordinate system, including its scroll offset.
@@ -257,18 +258,20 @@ sky.addEventListener("pointerleave", dim);
 sky.addEventListener("pointercancel", dim);
 motion.addEventListener("change", dim);
 
-// Click or tap the sky for a burst of light. Keyboard activations land in the center.
+// Render across the full skyline so sparks can travel beyond the tap target.
 sky.addEventListener("click", event => {
-  if (sky.childElementCount >= 120) return;
-  const x = event.detail ? event.offsetX : sky.clientWidth / 2;
-  const y = event.detail ? event.offsetY : sky.clientHeight / 2;
+  if (!motion.matches || fireworks.childElementCount >= 120) return;
+  const scene = fireworks.getBoundingClientRect();
+  const target = sky.getBoundingClientRect();
+  const x = (event.detail ? event.clientX : target.left + target.width / 2) - scene.left;
+  const y = (event.detail ? event.clientY : target.top + target.height / 2) - scene.top;
   const color = ["#8eeaff", "#ffd492", "#efb2ff"][Math.floor(Math.random() * 3)];
   for (let i = 0; i < 40; i++) {
     const spark = document.createElement("span");
     spark.style.left = x + "px";
     spark.style.top = y + "px";
     spark.style.color = i % 3 ? color : "#fff";
-    sky.append(spark);
+    fireworks.append(spark);
 
     const angle = i * Math.PI / 20;
     const distance = 28 + Math.random() * 60;
