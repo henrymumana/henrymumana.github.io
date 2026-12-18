@@ -34,7 +34,9 @@ if (sections.length) {
 
 // Measure each character in place. Clipping keeps the final line breaks, links,
 // and screen reader text intact throughout the typewriter effect.
-function typeIn(element, delay, speed, showCaret) {
+function typeIn(element, delay, speed, welcome) {
+  // The cursor stays beside “I'm” as the name and description type in.
+  const showCaret = element.matches(".greeting span");
   const bounds = element.getBoundingClientRect();
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
@@ -62,13 +64,12 @@ function typeIn(element, delay, speed, showCaret) {
       }
     }
   }
-  const duration = Math.min(speed * (frames.length - 1), showCaret ? 790 : 510);
+  const duration = Math.min(speed * (frames.length - 1), welcome ? 790 : 510);
   element.animate(frames, { id: "reveal", delay, duration, fill: "backwards" });
   if (showCaret) {
     const caret = document.createElement("span");
     caret.className = "caret";
     caret.setAttribute("aria-hidden", "true");
-    const welcome = element.closest(".welcome");
     const origin = welcome.getBoundingClientRect();
     caret.style.left = bounds.left - origin.left + "px";
     caret.style.top = bounds.top - origin.top + "px";
@@ -82,11 +83,11 @@ function typeIn(element, delay, speed, showCaret) {
 
 function reveal(group, delay) {
   if (reduced.matches || group.matches(":focus-within")) return;
-  const welcome = group.classList.contains("welcome");
+  const welcome = group.matches(".welcome") ? group : null;
   const stagger = delay;
   const lines = group.matches("[data-type]") ? [group] : group.querySelectorAll("[data-type]");
   lines.forEach((line, i) => {
-    const speed = welcome ? [53, 58, 15][i] : 24;
+    const speed = welcome ? [42, 58, 15][i] : 24;
     const duration = typeIn(line, delay, speed, welcome);
     delay += welcome ? duration + 70 : 95;
   });

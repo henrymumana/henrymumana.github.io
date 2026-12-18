@@ -4,7 +4,9 @@
 
 I’m Henry Umana, a computer science student at Boston University. My portfolio covers my coursework, the languages I’m learning, and the tools I use.
 
-**Try the skyline.** Hover over the crescent moon to watch it fill, or find the Big Dipper above the rooftops. The CITGO sign turns toward you, windows light up, and the sailboat rises gently as ripples cross the Charles. On a phone, tap to explore. Clicking or tapping the scene also launches a firework.
+**Try the skyline.** Hover over the crescent moon to watch it fill, find the Big Dipper, or turn the CITGO sign toward you. On a phone, tap to explore.
+
+Click or tap the row of lights along the Charles to switch them off and back on. Skim the water to rock the sailboat, or click elsewhere in the scene to launch a firework. You can also press Tab to reach the firework and light controls.
 
 ## Behind the scenes
 
