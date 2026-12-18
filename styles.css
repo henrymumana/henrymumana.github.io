@@ -592,14 +592,62 @@ form .pill {
   justify-content: center;
 }
 
+.contact-form :is(input, textarea, .form-status) {
+  scroll-margin-block: 106px 85px;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: var(--blue);
+  background: #091831;
+}
+
+.contact-form [aria-invalid="true"]:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px #499aff26, 0 0 22px #276bff24;
+}
+
 .contact-form button:disabled {
   cursor: progress;
   opacity: 0.8;
 }
 
+.contact-form [aria-invalid="true"] + small,
+.form-status:not(:empty) {
+  display: flex;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid #79c4ff42;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #348cff26, #4269ff12);
+  color: #d5eaff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.contact-form [aria-invalid="true"] + small::before,
+.form-status:not(:empty)::before {
+  content: "!" / "";
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--night);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+}
+
 .form-status:not(:empty) {
   margin-top: 14px;
-  color: #ffda94;
+  padding: 12px 14px;
 }
 
 .direct {
@@ -622,7 +670,7 @@ small, label span {
   color: var(--muted);
 }
 
-small {
+small:not(:empty) {
   margin-top: 6px;
 }
 
@@ -656,6 +704,15 @@ small {
 
   .pill:hover {
     transform: translateY(-2px);
+  }
+
+  .contact-form [aria-invalid="true"] + small,
+  .form-status:not(:empty) {
+    animation: show-error 170ms ease-out;
+  }
+
+  @keyframes show-error {
+    from { opacity: 0; transform: translateY(-3px); }
   }
 
   .course-list a:hover > svg:last-child {

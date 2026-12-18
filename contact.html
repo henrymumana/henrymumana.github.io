@@ -21,7 +21,7 @@
     <meta name="twitter:image:alt" content="Henry Umana, computer science student at Boston University. A sailboat floats on the Charles beneath Boston’s pixel-art skyline and the Big Dipper." />
     <link rel="canonical" href="https://henrymumana.github.io/contact.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
     <script defer src="portfolio.js?v=5"></script>
   </head>
@@ -56,9 +56,10 @@
         </div>
 
         <div class="contact-card">
-          <form action="https://formspree.io/f/maejdpjz" method="POST" class="contact-form" hidden>
+          <form action="https://formspree.io/f/maejdpjz" method="POST" class="contact-form" novalidate hidden>
             <label data-reveal data-type for="name">Full name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
+            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-help" required />
+            <small id="name-help" aria-live="polite"></small>
 
             <label data-reveal data-type for="email">Email</label>
             <input
@@ -72,13 +73,15 @@
               aria-describedby="email-help"
               required
             />
-            <small id="email-help">Use an address like name@example.com.</small>
+            <small id="email-help" aria-live="polite">Use an address like name@example.com.</small>
 
             <label data-reveal data-type for="school">School or company <span>(optional)</span></label>
-            <input id="school" name="organization" type="text" autocomplete="organization" />
+            <input id="school" name="organization" type="text" autocomplete="organization" aria-describedby="school-help" />
+            <small id="school-help" aria-live="polite"></small>
 
             <label data-reveal data-type for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea id="message" name="message" rows="5" aria-describedby="message-help" required></textarea>
+            <small id="message-help" aria-live="polite"></small>
 
             <button class="pill primary" type="submit"><span>Send message</span> <svg aria-hidden="true"><use href="icons.svg?v=2#send"></use></svg></button>
             <p class="form-status" role="status"></p>
@@ -102,6 +105,6 @@
       </footer>
     </div>
 
-    <script src="contact.js?v=6"></script>
+    <script src="contact.js?v=7"></script>
   </body>
 </html>

@@ -2,8 +2,59 @@ const contactForm = document.querySelector(".contact-form");
 const submit = contactForm.querySelector('button[type="submit"]');
 const label = submit.querySelector("span");
 const statusLine = contactForm.querySelector(".form-status");
+const fields = [...contactForm.querySelectorAll("input, textarea")];
+const emailHint = document.getElementById("email-help").textContent;
 const direct = document.querySelector(".direct a");
 const mailto = direct.href;
+
+function fieldError(field) {
+  if (field.required && !field.value.trim()) {
+    return {
+      name: "Enter your full name.",
+      email: "Enter your email address.",
+      message: "Write a message first.",
+    }[field.name];
+  }
+  if (field.type === "email" && !field.validity.valid) {
+    return field.value.includes("@")
+      ? "Try an address like name@example.com."
+      : "Your email needs an @ sign.";
+  }
+  return "";
+}
+
+function setFieldError(field, error) {
+  const help = document.getElementById(field.getAttribute("aria-describedby"));
+  const text = error || (field.type === "email" ? emailHint : "");
+  if (error) field.setAttribute("aria-invalid", "true");
+  else field.removeAttribute("aria-invalid");
+  if (help.textContent !== text) help.textContent = text;
+}
+
+// Show all problems together, then keep the first one clear of the floating nav.
+function showFieldErrors(errors = []) {
+  for (const field of fields) {
+    const problem = errors.find(error => error?.field === field.name);
+    setFieldError(field, problem?.message || fieldError(field));
+  }
+  const first = contactForm.querySelector('[aria-invalid="true"]');
+  if (!first) return false;
+  first.focus({ preventScroll: true });
+  first.scrollIntoView({ block: "nearest" });
+  return true;
+}
+
+// Let visitors finish typing before validating a field for the first time.
+for (const field of fields) {
+  field.addEventListener("input", () => {
+    if (field.hasAttribute("aria-invalid")) setFieldError(field, fieldError(field));
+  });
+}
+
+function showSendError(message) {
+  statusLine.textContent = message;
+  statusLine.scrollIntoView({ block: "nearest" });
+}
 
 // Use Formspree's email field for replies and the sender's name for the subject.
 function messageData() {
@@ -27,7 +78,7 @@ direct.addEventListener("click", () => {
 function setSending(sending) {
   submit.disabled = sending;
   label.textContent = sending ? "Sending…" : "Send message";
-  for (const field of contactForm.querySelectorAll("input, textarea")) {
+  for (const field of fields) {
     field.readOnly = sending;
   }
 }
@@ -61,40 +112,43 @@ function showConfirmation() {
 contactForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (submit.disabled) return;
+  statusLine.textContent = "";
+  if (showFieldErrors()) return;
+
   const data = messageData();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
-  statusLine.textContent = "";
   setSending(true);
 
+  let response, result;
   try {
-    const response = await fetch(contactForm.action, {
+    response = await fetch(contactForm.action, {
       method: "POST",
       body: data,
       headers: { Accept: "application/json" },
       redirect: "error",
       signal: controller.signal,
     });
-    const result = await response.json().catch(() => null);
-    // Formspree's AJAX success response supplies a next URL. Always use our
-    // own page. A redirect, verification screen, or HTML response isn't success.
-    const accepted = result?.ok === true || typeof result?.next === "string";
-    if (response.ok && accepted && result.ok !== false && !result.error && !result.errors?.length) {
-      showConfirmation();
-      return;
-    }
-
-    if (response.status === 429) {
-      statusLine.textContent = "Too many messages right now. Please email me directly below.";
-    } else {
-      const problem = result?.errors?.[0]?.message || result?.error;
-      statusLine.textContent = problem || "Your message couldn’t be confirmed. Your draft is here, and you can email me directly below.";
-    }
+    result = await response.json().catch(() => null);
   } catch {
-    statusLine.textContent = "I couldn’t confirm your submission. It may still arrive. Your draft is ready to email below.";
+    showSendError("No confirmation yet. Your message may still arrive. You can email your draft below.");
+    return;
   } finally {
     clearTimeout(timeout);
     setSending(false);
+  }
+
+  // Formspree's AJAX success response supplies a next URL. Always use our
+  // own page. A redirect, verification screen, or HTML response isn't success.
+  const accepted = result?.ok === true || typeof result?.next === "string";
+  if (response.ok && accepted && result.ok !== false && !result.error && !result.errors?.length) {
+    showConfirmation();
+  } else if (response.status === 429) {
+    showSendError("Too many messages right now. Please email me directly below.");
+  } else {
+    if (Array.isArray(result?.errors) && showFieldErrors(result.errors)) return;
+    const problem = result?.errors?.[0]?.message || result?.error;
+    showSendError(problem || "Your message couldn’t be confirmed. You can still email your draft below.");
   }
 });
 
