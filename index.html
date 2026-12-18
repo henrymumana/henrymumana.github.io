@@ -32,7 +32,7 @@
       window.addEventListener("hashchange", normalizeHome);
     </script>
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
     <script defer src="portfolio.js?v=4"></script>
   </head>
@@ -55,8 +55,8 @@
         <section class="hero" aria-labelledby="name">
           <div class="skyline" aria-hidden="true">
             <canvas width="900" height="360"></canvas>
-            <div class="fireworks"></div>
           </div>
+          <div class="fireworks" aria-hidden="true"></div>
           <div class="welcome wrap" data-reveal>
             <p class="greeting"><svg aria-hidden="true"><use href="icons.svg?v=2#terminal"></use></svg> <span data-type>Hello, I'm</span></p>
             <h1 id="name" data-type>Henry <span>Umana.</span></h1>
@@ -75,11 +75,11 @@
               </a>
             </div>
           </div>
-          <button class="sky" hidden type="button" aria-label="Launch a firework over Boston"></button>
+          <button class="launch-firework pill" hidden type="button">Launch a firework</button>
           <a class="explore" href="#courses">
             <svg aria-hidden="true"><use href="icons.svg?v=2#down"></use></svg> Scroll to explore
           </a>
-          <script type="module" src="boston.js?v=4"></script>
+          <script type="module" src="boston.js?v=5"></script>
         </section>
 
         <section class="chapter wrap" id="courses" aria-labelledby="courses-title">
