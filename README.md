@@ -23,4 +23,4 @@ The site runs on GitHub Pages with HTML, CSS, and vanilla JavaScript.
 
 - [`boston.js`](boston.js) draws the city on a canvas and mirrors it into the river one row of pixels at a time.
 - [`portfolio.js`](portfolio.js) replays the typing effect as you scroll. With reduced motion enabled, the text appears immediately.
-- [`contact.js`](contact.js) shows a one-time thank-you screen after Formspree accepts a [message](contact.html). Opening or refreshing `thanks.html` returns you to Contact. The direct email link opens your draft in your email app.
+- [`contact.js`](contact.js) shows a one-time thank-you screen after Formspree accepts a [message](contact.html). Opening or refreshing `thanks.html` returns you to Contact.

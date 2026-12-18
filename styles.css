@@ -650,22 +650,6 @@ form .pill {
   padding: 12px 14px;
 }
 
-.direct {
-  text-align: center;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.contact-form:not([hidden]) + .direct {
-  margin-top: 16px;
-}
-
-.direct a {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 small, label span {
   color: var(--muted);
 }
