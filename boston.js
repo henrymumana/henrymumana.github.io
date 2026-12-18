@@ -1,6 +1,143 @@
 const shore = 250;
 const boat = 470;
 
+// These coordinates stay in the artwork's native 900 × 360 pixel grid.
+const moon = { x: 452, y: 89 };
+const sign = { x: 585, y: 142 };
+const dipper = [[558, 62], [569, 54], [581, 55], [593, 62], [618, 55], [615, 71], [599, 74]];
+const stars = [];
+
+function halo(ctx, x, y, r, color) {
+  const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
+  glow.addColorStop(0, color);
+  glow.addColorStop(1, color.slice(0, 7) + "00");
+  ctx.fillStyle = glow;
+  ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+
+// Slide the shadow off the crescent and reveal the full moon.
+function drawMoon(ctx, phase) {
+  const { x, y } = moon;
+  ctx.save();
+  ctx.globalAlpha = phase;
+  halo(ctx, x, y, 55, "#99e6ffc0");
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#e6fbff";
+  for (let row = -14; row <= 14; row++) {
+    for (let col = -14; col <= 14; col++) {
+      if (col * col + row * row >= 210) continue;
+      if ((col - 6 - phase * 23) ** 2 + (row + 5) ** 2 > 170) {
+        ctx.fillRect(x + col, y + row, 1, 1);
+      }
+    }
+  }
+  ctx.globalAlpha = phase ** 3;
+  ctx.fillStyle = "#c0ebfc";
+  for (const [dx, dy, w, h] of [[-10, -5, 6, 3], [-8, -7, 3, 7], [-6, -3, 5, 4],
+    [-5, 1, 3, 3], [-1, -7, 4, 2], [1, -5, 5, 2], [6, -3, 2, 2], [4, 7, 5, 2], [6, 6, 2, 4]]) {
+    ctx.fillRect(x + dx, y + dy, w, h);
+  }
+  ctx.restore();
+}
+
+function traceDipper(ctx, progress) {
+  ctx.save();
+  ctx.strokeStyle = "#b0e2ffcc";
+  ctx.lineWidth = 0.75;
+  ctx.fillStyle = "#f3fcff";
+  for (let i = 0; i < dipper.length; i++) {
+    const t = Math.min(1, progress * dipper.length - i);
+    if (t <= 0) break;
+    const [x, y] = dipper[i];
+    const [endX, endY] = dipper[i + 1] || dipper[3];
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + (endX - x) * t, y + (endY - y) * t);
+    ctx.stroke();
+    halo(ctx, x, y, 6, "#64caffbf");
+    ctx.fillStyle = "#f3fcff";
+    ctx.fillRect(x - 1, y, 3, 1);
+    ctx.fillRect(x, y - 1, 1, 3);
+  }
+  ctx.restore();
+}
+
+// A tiny painted sign keeps the lettering crisp even on a phone.
+function makeSign(lit) {
+  const face = document.createElement("canvas");
+  face.width = face.height = 35;
+  const c = face.getContext("2d");
+  c.fillStyle = "#072263";
+  c.fillRect(0, 0, 35, 35);
+  c.fillStyle = lit ? "#ecfaff" : "#85bfff";
+  c.fillRect(1, 1, 33, 33);
+  if (!lit) {
+    c.fillStyle = "#0a2260";
+    c.fillRect(2, 2, 31, 31);
+    c.fillStyle = "#194181";
+    for (let y = 4; y < 32; y += 3) c.fillRect(3, y, 29, 1);
+    c.translate(0, 4);
+  }
+  for (let row = 0; row < 19; row++) {
+    const half = Math.round(row * 0.64);
+    c.fillStyle = "#ff4731";
+    c.fillRect(17 - half, 4 + row, 2 * half + 1, 1);
+    c.fillStyle = "#ba182b";
+    c.fillRect(17, 4 + row, half + 1, 1);
+  }
+  c.fillStyle = "#ee2721";
+  for (let i = 0; i < 6; i++) c.fillRect(6 + 2 * i, 22 - i, 24 - 4 * i, 1);
+  if (!lit) return face;
+
+  const letters = [
+    [15, 16, 16, 16, 15], [31, 4, 4, 4, 31], [31, 4, 4, 4, 4],
+    [15, 16, 23, 17, 15], [14, 17, 17, 17, 14],
+  ];
+  c.fillStyle = "#082788";
+  letters.forEach((rows, i) => rows.forEach((bits, y) => {
+    for (let x = 0; x < 5; x++) {
+      if (bits & (16 >> x)) c.fillRect(3 + i * 6 + x, 26 + y, 1, 1);
+    }
+  }));
+  return face;
+}
+
+const unlitSign = makeSign(false);
+const signFace = makeSign(true);
+
+function drawSign(ctx, turn) {
+  const { x, y } = sign;
+  const angle = (1 - turn) * 0.88;
+  const reveal = Math.max(0, (turn - 0.6) / 0.4);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.globalAlpha = 0.25 + 0.75 * turn;
+  halo(ctx, x, y, 33, "#ff6e6299");
+  // Project the panel one column at a time around its vertical axis.
+  let left;
+  for (let i = 0; i <= signFace.width; i++) {
+    const u = i - signFace.width / 2;
+    const scale = 110 / (110 + u * Math.sin(angle));
+    const edge = Math.round(x + u * Math.cos(angle) * scale);
+    const h = Math.round(signFace.height * scale);
+    const top = y - Math.round(h / 2);
+    if (i === 0) {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#091a40";
+      ctx.fillRect(edge - 2, top, 3, h);
+    } else if (edge > left) {
+      ctx.globalAlpha = 1;
+      ctx.drawImage(unlitSign, i - 1, 0, 1, signFace.height, left, top, edge - left, h);
+      if (reveal > 0) {
+        ctx.globalAlpha = reveal;
+        ctx.drawImage(signFace, i - 1, 0, 1, signFace.height, left, top, edge - left, h);
+      }
+    }
+    left = edge;
+  }
+  ctx.restore();
+}
+
 // Back Bay across the Charles at night. Keep the skyline the same on each visit.
 function paintBoston(canvas, windows) {
   const ctx = canvas.getContext("2d");
@@ -21,16 +158,10 @@ function paintBoston(canvas, windows) {
     colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color));
     return fill;
   }
-  function glow(x, y, radius, color) {
-    const fill = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    fill.addColorStop(0, color);
-    fill.addColorStop(1, color.slice(0, 7) + "00");
-    box(x - radius, y - radius, radius * 2, radius * 2, fill);
-  }
   function star(x, y, color) {
     box(x - 1, y, 3, 1, color);
     box(x, y - 1, 1, 3, color);
-    glow(x, y, 5, "#91d4ff80");
+    halo(ctx, x, y, 5, "#91d4ff80");
   }
 
   // Sky, stars, and the illuminated edges of clouds.
@@ -39,21 +170,17 @@ function paintBoston(canvas, windows) {
     const x = random() * width;
     const y = random() * 189;
     ctx.globalAlpha = 0.25 + random() * 0.75;
+    if (y < 112 && Math.hypot(x - moon.x, y - moon.y) > 19 && Math.abs(x - 546) > 5) {
+      stars.push([Math.floor(x), Math.floor(y)]);
+    }
     if (i % 23 === 0) star(x, y, "#fff");
     else box(x, y, 1, 1, "#c3e6ff");
   }
   ctx.globalAlpha = 1;
-  const cx = 452;
-  const cy = 89;
-  glow(cx, cy, 89, "#429dff88");
-  glow(cx, cy, 32, "#77d7ff77");
-  for (let y = -18; y <= 18; y++) {
-    for (let x = -18; x <= 18; x++) {
-      if (x*x + y*y < 210 && (x-6)**2 + (y+5)**2 > 170) {
-        box(cx + x, cy + y, 1, 1, "#e6fbff");
-      }
-    }
-  }
+  for (const [x, y] of dipper) box(x, y, 1, 1, "#def6ff");
+  halo(ctx, moon.x, moon.y, 89, "#429dff88");
+  halo(ctx, moon.x, moon.y, 32, "#77d7ff77");
+  drawMoon(ctx, 0);
 
   for (let i = 0; i < 38; i++) {
     const x = random() * width;
@@ -129,10 +256,14 @@ function paintBoston(canvas, windows) {
   box(545, 76, 2, 28, side);
   box(546, 69, 1, 35, "#83acfb");
   for (const y of [70, 82, 99]) {
-    glow(546, y, 5, "#ff507bab");
+    halo(ctx, 546, y, 5, "#ff507bab");
     box(546, y, 1, 1, "#ff978a");
   }
   tower(574, 168, 26, side, dark);
+  // The rooftop frame stays fixed as the Kenmore Square CITGO sign turns.
+  for (const dx of [-7, 0, 7]) box(sign.x + dx, sign.y, 1, 27, dark);
+  box(sign.x - 10, 162, 21, 1, side);
+  box(573, 167, 28, 2, dark);
   tower(606, 134, 20, side, dark);
   box(607, 132, 18, 2, glass);
   box(609, 130, 13, 2, side);
@@ -152,7 +283,7 @@ function paintBoston(canvas, windows) {
     if (random() < 0.55) box(x, 248, 2, 1, pick(lights));
     if (x % 13 === 0) {
       box(x, 239, 1, 8, dark);
-      glow(x, 239, 8, "#ff9c50bf");
+      halo(ctx, x, 239, 8, "#ff9c50bf");
       box(x-1, 239, 2, 1, "#ffeaab");
     }
   }
@@ -188,14 +319,12 @@ const windowMap = canvas.cloneNode();
 paintBoston(canvas, windowMap.getContext("2d"));
 launch.hidden = false;
 
-// A stationary layer of windows only lights up where there are buildings.
+// The overlay shares the canvas transform, including the parallax while scrolling.
 const overlay = canvas.cloneNode();
 canvas.after(overlay);
 const lights = overlay.getContext("2d");
-let windowsLit = false;
 
 function lightWindows(x, y) {
-  windowsLit = true;
   lights.drawImage(windowMap, 0, 0);
   const mask = lights.createRadialGradient(x, y, 8, x, y, 55);
   mask.addColorStop(0, "#fff");
@@ -206,13 +335,70 @@ function lightWindows(x, y) {
   lights.globalCompositeOperation = "source-over";
 }
 
+const features = [
+  { draw: drawMoon, duration: 1100, inside: ({ x, y }) => Math.hypot(x - moon.x, y - moon.y) < 25 },
+  { draw: traceDipper, duration: 1350, inside: ({ x, y }) => dipper.some(([sx, sy]) => Math.hypot(sx - x, sy - y) < 17) },
+  { draw: drawSign, duration: 820, inside: ({ x, y }) => Math.abs(x - sign.x) < 22 && Math.abs(y - sign.y) < 23 },
+];
+let skyPoint;
+let skyFrame;
+let lastTime;
+let tapTimer;
+
+// Brighten only existing stars, keeping each at its original coordinates.
+function twinkle(point, now) {
+  let active = false;
+  for (const [x, y] of stars) {
+    const distance = Math.hypot(x - point.x, y - point.y);
+    if (distance >= 35) continue;
+    active = true;
+    lights.globalAlpha = (1 - distance / 35) * (0.7 + 0.3 * Math.sin(now / 430 + x));
+    halo(lights, x, y, 6, "#89d6ffcc");
+    lights.fillStyle = "#effaff";
+    lights.fillRect(x - 1, y, 3, 1);
+    lights.fillRect(x, y - 1, 1, 3);
+  }
+  lights.globalAlpha = 1;
+  return active;
+}
+
+function animateSky(now) {
+  skyFrame = null;
+  const dt = Math.max(0, now - lastTime);
+  lastTime = now;
+  lights.clearRect(0, 0, width, shore);
+  if (skyPoint && skyPoint.y > 100) lightWindows(skyPoint.x, skyPoint.y);
+  let moving = skyPoint && skyPoint.y < 135 && twinkle(skyPoint, now);
+  for (const feature of features) {
+    const target = skyPoint && feature.inside(skyPoint) ? 1 : 0;
+    const step = dt / feature.duration;
+    const value = feature.value ?? 0;
+    const t = target ? Math.min(1, value + step) : Math.max(0, value - step);
+    feature.value = t;
+    if (t !== target) moving = true;
+    if (t || feature.draw === drawSign) feature.draw(lights, t * t * (3 - 2 * t));
+  }
+  if (moving) skyFrame = requestAnimationFrame(animateSky);
+}
+
+function setSky(point, tap = false) {
+  clearTimeout(tapTimer);
+  skyPoint = point;
+  if (tap) tapTimer = setTimeout(() => setSky(null), 2500);
+  if (!skyFrame) {
+    lastTime = performance.now();
+    skyFrame = requestAnimationFrame(animateSky);
+  }
+}
+drawSign(lights, motion.matches ? 0 : 1);
+
 // Sample the original reflections each frame so waves never smear the pixel art.
 const city = canvas.getContext("2d");
 const river = city.getImageData(0, shore, width, height - shore);
 const pixels = new Uint32Array(river.data.buffer);
 const still = pixels.slice();
 const waves = [];
-const lifetime = 1600;
+const lifetime = 3600;
 let hover;
 let frame;
 
@@ -239,11 +425,11 @@ drawBoat(0);
 // Perspective flattens each circular wave into an ellipse on the Charles.
 function ripple({ x, y, start }, now) {
   const age = (now - start) / lifetime;
-  const radius = 96 * age;
+  const radius = 86 * age;
   function crest(distance) {
     const d = radius - distance;
     if (d <= 0 || d >= 42) return 0;
-    return Math.sin(d * 0.42) * (1 - d / 42) * (1 - age);
+    return Math.sin(d * 0.27) * (1 - d / 42) * (1 - age);
   }
   const top = Math.max(0, Math.floor(y - radius / 3));
   const bottom = Math.min(river.height - 1, Math.ceil(y + radius / 3));
@@ -257,8 +443,8 @@ function ripple({ x, y, start }, now) {
       const distance = Math.sqrt(dx * dx + dy * dy);
       const wave = crest(distance);
       if (!wave || !distance) continue;
-      const u = col + Math.round(5 * wave * dx / distance);
-      const v = row + Math.round(2 * wave * dy / distance);
+      const u = col + Math.round(3 * wave * dx / distance);
+      const v = row + Math.round(1.5 * wave * dy / distance);
       if (u < 0 || u >= width || v < 0 || v >= river.height) continue;
 
       // Displace the reflection and catch a little moonlight at the crest.
@@ -271,7 +457,10 @@ function ripple({ x, y, start }, now) {
       }
     }
   }
-  return crest(Math.hypot(boat - x, (28 - y) * 3));
+  // The hull rides one long swell instead of tracking every small ripple.
+  const swell = (radius - Math.hypot(boat - x, (28 - y) * 3)) / 58;
+  if (swell <= 0 || swell >= 1) return 0;
+  return Math.sin(swell * Math.PI * 2) * Math.sin(swell * Math.PI) * (1 - age);
 }
 
 function animateRiver(now) {
@@ -280,7 +469,7 @@ function animateRiver(now) {
   if (hover) {
     const last = waves.at(-1);
     const moving = last && Math.hypot(hover.x - last.x, hover.y - last.y) > 14;
-    if (!last || now - last.start > (moving ? 150 : 950)) {
+    if (!last || now - last.start > (moving ? 480 : 2400)) {
       waves.push({ ...hover, start: now });
     }
   }
@@ -288,16 +477,13 @@ function animateRiver(now) {
   let lift = 0;
   for (const wave of waves) lift += ripple(wave, now);
   city.putImageData(river, 0, shore);
-  drawBoat(Math.round(-2 * Math.max(-1, Math.min(1, lift))));
+  drawBoat(-1.35 * Math.tanh(lift));
   if (waves.length) frame = requestAnimationFrame(animateRiver);
 }
 
 function leaveScene() {
   hover = null;
-  if (windowsLit) {
-    lights.clearRect(0, 0, width, shore);
-    windowsLit = false;
-  }
+  if (skyPoint) setSky(null);
 }
 
 function scenePoint(event, rect = canvas.getBoundingClientRect()) {
@@ -308,23 +494,32 @@ function scenePoint(event, rect = canvas.getBoundingClientRect()) {
 }
 
 hero.addEventListener("pointermove", event => {
-  leaveScene();
-  if (!motion.matches || event.pointerType === "touch" || event.target.closest("a, button")) return;
+  if (!motion.matches || event.pointerType === "touch") return;
+  if (event.target.closest("a, button")) return leaveScene();
   const { x, y } = scenePoint(event);
-  if (x < 0 || x >= width || y < 0 || y >= height) return;
+  if (x < 0 || x >= width || y < 0 || y >= height) return leaveScene();
   if (y >= shore) {
+    if (skyPoint) setSky(null);
     hover = { x, y: y - shore };
     frame ??= requestAnimationFrame(animateRiver);
-  } else if (y > 100) {
-    lightWindows(x, y);
+  } else {
+    hover = null;
+    setSky({ x, y });
   }
 });
-hero.addEventListener("pointerleave", leaveScene);
+hero.addEventListener("pointerleave", event => {
+  if (event.pointerType !== "touch") leaveScene();
+});
 hero.addEventListener("pointercancel", leaveScene);
 window.addEventListener("scroll", leaveScene, { passive: true });
 window.addEventListener("blur", leaveScene);
 motion.addEventListener("change", () => {
   leaveScene();
+  cancelAnimationFrame(skyFrame);
+  skyFrame = null;
+  for (const feature of features) feature.value = 0;
+  lights.clearRect(0, 0, width, shore);
+  drawSign(lights, motion.matches ? 0 : 1);
   waves.length = 0;
   fireworks.replaceChildren();
 });
@@ -341,8 +536,11 @@ hero.addEventListener("click", event => {
   if (!keyboard && !hover) {
     const tap = scenePoint(event, sky);
     if (tap.x >= 0 && tap.x < width && tap.y >= shore && tap.y < height) {
+      if (skyPoint) setSky(null);
       waves.push({ x: tap.x, y: tap.y - shore, start: performance.now() });
       frame ??= requestAnimationFrame(animateRiver);
+    } else if (tap.y >= 0 && tap.y < shore && (event.pointerType === "touch" || !skyPoint)) {
+      setSky(tap, true);
     }
   }
 

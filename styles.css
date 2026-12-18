@@ -167,18 +167,13 @@ nav .logo {
   border: 0;
 }
 
-nav .resume {
+nav .contact-link {
   padding-inline: 14px;
   color: white;
   background: #10182b;
 }
 
-nav .resume svg {
-  width: 15px;
-  height: 15px;
-}
-
-nav .resume:hover {
+nav .contact-link[aria-current], nav .contact-link:hover {
   background: #194cbe;
 }
 
@@ -574,6 +569,19 @@ form button:disabled {
   color: #ffce99;
 }
 
+.submission:has(+ button:disabled) {
+  color: var(--muted);
+}
+
+.stop-waiting {
+  justify-self: center;
+  color: var(--blue);
+  margin-top: 8px;
+  padding: 6px 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .direct {
   text-align: center;
   margin-top: 16px;
@@ -859,7 +867,7 @@ small {
     gap: 1px;
   }
 
-  nav a, nav .resume {
+  nav a, nav .contact-link {
     padding: 6px clamp(8px, 2.45vw, 12px);
     font-size: 13px;
   }
@@ -867,10 +875,6 @@ small {
   .logo img {
     width: 25px;
     height: 25px;
-  }
-
-  nav .resume svg {
-    display: none;
   }
 
   .greeting {

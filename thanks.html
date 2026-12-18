@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <title>Thank You | Henry Umana</title>
     <meta name="description" content="Thanks for reaching out to Henry Umana." />
     <meta property="og:type" content="website" />
@@ -20,12 +21,12 @@
     <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=3" />
     <link rel="canonical" href="https://henrymumana.github.io/thanks.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
     <script defer src="portfolio.js?v=4"></script>
   </head>
   <body>
-    <div class="container" id="thanks-content" hidden>
+    <div class="container">
       <header>
         <nav aria-label="Primary">
           <a class="logo" href="https://henrymumana.github.io/" aria-label="Henry Umana, home">
@@ -35,7 +36,6 @@
           <a href="./#courses">Courses</a>
           <a href="./#skills">Skills</a>
           <a class="contact-link" href="contact.html">Contact</a>
-          <a class="resume" href="contact.html?request=resume" title="Request a copy of my resume">Resume <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
         </nav>
       </header>
 
@@ -50,20 +50,5 @@
       </main>
 
     </div>
-
-    <script>
-      let submitted = new URLSearchParams(location.search).get("from") === "form";
-      try {
-        submitted ||= sessionStorage.getItem("contactFormSubmitted") === "true";
-        sessionStorage.removeItem("contactFormSubmitted");
-      } catch {
-        // When storage is disabled, use the confirmation URL instead.
-      }
-      if (submitted) {
-        document.getElementById("thanks-content").hidden = false;
-      } else {
-        location.replace("https://henrymumana.github.io/");
-      }
-    </script>
   </body>
 </html>

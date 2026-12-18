@@ -4,7 +4,7 @@
 
 I’m Henry Umana, a computer science student at Boston University. My portfolio covers my coursework, the languages I’m learning, and the tools I use.
 
-**Try the skyline.** Hover over the buildings to light up windows, or skim the Charles to send ripples through the reflections. Click or tap anywhere in the opening scene to launch a firework.
+**Try the skyline.** Hover over the crescent moon to watch it fill, or find the Big Dipper above the rooftops. The CITGO sign turns toward you, windows light up, and the sailboat rises gently as ripples cross the Charles. On a phone, tap to explore. Clicking or tapping the scene also launches a firework.
 
 ## Behind the scenes
 
