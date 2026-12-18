@@ -21,7 +21,7 @@
     <meta name="twitter:image:alt" content="Henry Umana, computer science student at Boston University. A sailboat floats on the Charles beneath Boston’s pixel-art skyline and the Big Dipper." />
     <link rel="canonical" href="https://henrymumana.github.io/contact.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
     <script defer src="portfolio.js?v=5"></script>
   </head>
@@ -58,7 +58,6 @@
         <form action="https://formsubmit.co/henrymumana@gmail.com" method="POST" class="contact-form">
           <input type="hidden" name="_subject" value="Portfolio message" />
           <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" value="https://henrymumana.github.io/thanks.html" />
 
           <label data-reveal data-type for="name">Full name</label>
@@ -84,10 +83,8 @@
           <label data-reveal data-type for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
-          <p class="submission" role="status"></p>
-          <a class="pill primary email-draft" hidden>Open draft in email app <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
-          <button class="pill primary" type="submit"><span>Send message</span> <svg aria-hidden="true"><use href="icons.svg?v=2#send"></use></svg></button>
-          <p class="direct">Or email <a href="mailto:henrymumana@gmail.com">henrymumana@gmail.com</a></p>
+          <button class="pill primary" type="submit">Send message <svg aria-hidden="true"><use href="icons.svg?v=2#send"></use></svg></button>
+          <p class="direct">Or email me directly at <a href="mailto:henrymumana@gmail.com">henrymumana@gmail.com</a></p>
         </form>
       </main>
 
@@ -96,6 +93,6 @@
       </footer>
     </div>
 
-    <script src="contact.js?v=3"></script>
+    <script src="contact.js?v=4"></script>
   </body>
 </html>

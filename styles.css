@@ -584,20 +584,6 @@ input, textarea {
   resize: vertical;
 }
 
-form button:disabled {
-  opacity: 0.75;
-  cursor: progress;
-}
-
-.submission:not(:empty) {
-  margin-top: 14px;
-  color: #ffce99;
-}
-
-.email-draft:not([hidden]) + button {
-  margin-top: 10px;
-}
-
 form .pill {
   justify-content: center;
 }
