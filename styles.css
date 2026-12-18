@@ -223,6 +223,7 @@ nav .contact-link:is([aria-current], :hover, :focus-visible) {
 .hero {
   isolation: isolate;
   cursor: default;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   position: relative;
   display: grid;
@@ -418,7 +419,7 @@ h2 svg {
   margin-top: 28px;
 }
 
-.course-list, .skill-grid article, form {
+.course-list, .skill-grid article, .contact-card {
   border: 1px solid var(--line);
   border-radius: 22px;
   background: linear-gradient(125deg, #10203d, #0a1227 85%);
@@ -558,12 +559,15 @@ footer a svg {
   font-size: clamp(46px, 6vw, 76px);
 }
 
-form {
+.contact-card {
   padding: 30px 34px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   font-size: 15px;
   min-width: 0;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 label:not(:first-of-type), form .pill {
@@ -588,11 +592,24 @@ form .pill {
   justify-content: center;
 }
 
+.contact-form button:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.form-status:not(:empty) {
+  margin-top: 14px;
+  color: #ffda94;
+}
+
 .direct {
   text-align: center;
-  margin-top: 16px;
   font-size: 14px;
   color: var(--muted);
+}
+
+.contact-form:not([hidden]) + .direct {
+  margin-top: 16px;
 }
 
 .direct a {
@@ -727,7 +744,7 @@ small {
     gap: 12px;
   }
 
-  .skill-grid article, form {
+  .skill-grid article, .contact-card {
     padding: 20px;
   }
 
@@ -844,7 +861,7 @@ small {
     padding: 40px 0 20px;
   }
 
-  form {
+  .contact-card {
     text-align: left;
     margin-top: 16px;
   }
@@ -939,7 +956,7 @@ small {
     padding-inline: 9px;
   }
 
-  .skill-grid article, form {
+  .skill-grid article, .contact-card {
     padding: 18px;
   }
 }
