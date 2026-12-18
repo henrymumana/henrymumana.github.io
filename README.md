@@ -1,16 +1,26 @@
-[![Visit Henry Umana’s portfolio, featuring a pixel-art view of Boston across the Charles River at night](banner-preview.jpg)](https://henrymumana.github.io/)
+[![Visit Henry Umana’s portfolio. A sailboat floats on the Charles beneath Boston’s pixel-art skyline at night.](banner-preview.jpg)](https://henrymumana.github.io/)
 
-# [henrymumana.github.io](https://henrymumana.github.io/)
+# [Henry Umana](https://henrymumana.github.io/)
 
-I’m Henry Umana, a computer science student at Boston University. My portfolio covers my coursework, the languages I’m learning, and the tools I use.
+I’m a computer science student at Boston University. I built my portfolio around a nighttime view of Boston’s Back Bay from across the Charles River.
 
-**Try the skyline.** Hover over the crescent moon to watch it fill, find the Big Dipper, or turn the CITGO sign toward you. On a phone, tap to explore.
+[Courses](https://henrymumana.github.io/#courses) · [Skills and tools](https://henrymumana.github.io/#skills) · [Get in touch](https://henrymumana.github.io/contact.html)
 
-Click or tap the row of lights along the Charles to switch them off and back on. Skim the water to rock the sailboat, or click elsewhere in the scene to launch a firework. You can also press Tab to reach the firework and light controls.
+## Explore the skyline
+
+Click a lamp along the Charles. The lights go out in both directions, and their reflections disappear. Click again to bring them back.
+
+- Hover over the crescent moon to see it fill.
+- Hover over the CITGO sign to turn it toward you. Move up to the stars to reveal the Big Dipper.
+- Skim the water to send ripples toward the sailboat.
+- Click elsewhere in the scene to launch a firework.
+
+On a phone, tap to explore. Press **Tab** to reach the keyboard controls for fireworks and lights.
 
 ## Behind the scenes
 
-I built the site with HTML, CSS, and vanilla JavaScript. It runs on GitHub Pages.
+The site runs on GitHub Pages with HTML, CSS, and vanilla JavaScript.
 
-- I drew the [**Back Bay skyline**](boston.js) on an HTML canvas. To make the water ripple, I mirrored the skyline one row of pixels at a time and shifted each row slightly.
-- The [**typewriter effect**](portfolio.js) uses `IntersectionObserver` to replay as each section comes into view. With reduced motion enabled, the text appears immediately.
+- [`boston.js`](boston.js) draws the city on a canvas and mirrors it into the river one row of pixels at a time.
+- [`portfolio.js`](portfolio.js) replays the typing effect as you scroll. With reduced motion enabled, the text appears immediately.
+- [`contact.js`](contact.js) sends messages through FormSubmit and offers a prefilled email draft if confirmation takes too long.
