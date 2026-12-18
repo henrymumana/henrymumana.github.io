@@ -32,6 +32,32 @@ function setSending(sending) {
   }
 }
 
+// Only a successful submission can reveal the confirmation. The static
+// thanks.html route sends fresh visits and reloads back to Contact.
+function showConfirmation() {
+  const thanks = document.querySelector(".thanks");
+  contactForm.reset();
+  document.querySelector(".contact").remove();
+  document.querySelector("footer").remove();
+  document.querySelector(".contact-link").removeAttribute("aria-current");
+  document.title = "Thank You | Henry Umana";
+  thanks.hidden = false;
+  window.scrollTo({ top: 0, behavior: "instant" });
+  thanks.focus({ preventScroll: true });
+
+  // Back/forward cache restores the old DOM without requesting thanks.html.
+  window.addEventListener("pagehide", () => { thanks.hidden = true; }, { once: true });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) window.location.replace("contact.html");
+  });
+
+  try {
+    history.replaceState(null, "", "thanks.html");
+  } catch {
+    // Still show the receipt if the browser disallows history changes.
+  }
+}
+
 contactForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (submit.disabled) return;
@@ -54,7 +80,7 @@ contactForm.addEventListener("submit", async event => {
     // own page. A redirect, verification screen, or HTML response isn't success.
     const accepted = result?.ok === true || typeof result?.next === "string";
     if (response.ok && accepted && result.ok !== false && !result.error && !result.errors?.length) {
-      window.location.replace("thanks.html");
+      showConfirmation();
       return;
     }
 
