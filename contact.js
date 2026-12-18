@@ -4,8 +4,6 @@ const label = submit.querySelector("span");
 const statusLine = contactForm.querySelector(".form-status");
 const fields = [...contactForm.querySelectorAll("input, textarea")];
 const emailHint = document.getElementById("email-help").textContent;
-const direct = document.querySelector(".direct a");
-const mailto = direct.href;
 
 function fieldError(field) {
   if (field.required && !field.value.trim()) {
@@ -65,16 +63,6 @@ function messageData() {
   return data;
 }
 
-// This link also works with partial drafts and when the form service is offline.
-direct.addEventListener("click", () => {
-  const data = messageData();
-  const sender = [data.get("name"), data.get("organization"), data.get("email")]
-    .filter(Boolean).join("\r\n");
-  const body = [data.get("message"), sender].filter(Boolean).join("\r\n\r\n");
-  direct.href = mailto + "?subject=" + encodeURIComponent(data.get("subject")) +
-    "&body=" + encodeURIComponent(body);
-});
-
 function setSending(sending) {
   submit.disabled = sending;
   label.textContent = sending ? "Sending…" : "Send message";
@@ -131,7 +119,7 @@ contactForm.addEventListener("submit", async event => {
     });
     result = await response.json().catch(() => null);
   } catch {
-    showSendError("No confirmation yet. Your message may still arrive. You can email your draft below.");
+    showSendError("No confirmation yet. Your message may still arrive, so please wait before trying again.");
     return;
   } finally {
     clearTimeout(timeout);
@@ -144,14 +132,13 @@ contactForm.addEventListener("submit", async event => {
   if (response.ok && accepted && result.ok !== false && !result.error && !result.errors?.length) {
     showConfirmation();
   } else if (response.status === 429) {
-    showSendError("Too many messages right now. Please email me directly below.");
+    showSendError("Too many messages right now. Please try again later.");
   } else {
     if (Array.isArray(result?.errors) && showFieldErrors(result.errors)) return;
     const problem = result?.errors?.[0]?.message || result?.error;
-    showSendError(problem || "Your message couldn’t be confirmed. You can still email your draft below.");
+    showSendError(problem || "Your message couldn’t be confirmed. Your draft is still here.");
   }
 });
 
-// Keep direct email available if JavaScript cannot load. Only show the form
-// once its submission handler is attached so visitors stay on the portfolio.
+// Show the form once its submission handler is attached.
 contactForm.hidden = false;
