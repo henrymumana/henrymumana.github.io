@@ -20,9 +20,9 @@
     <meta name="twitter:image" content="https://henrymumana.github.io/banner-preview.jpg?v=3" />
     <link rel="canonical" href="https://henrymumana.github.io/contact.html" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=13" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
-    <script defer src="portfolio.js?v=4"></script>
+    <script defer src="portfolio.js?v=5"></script>
   </head>
   <body>
     <div class="container">
@@ -55,11 +55,10 @@
         </div>
 
         <form action="https://formsubmit.co/henrymumana@gmail.com" method="POST" class="contact-form">
-          <input type="hidden" name="_subject" value="New message!" />
-          <input type="hidden" name="_template" value="box" />
+          <input type="hidden" name="_subject" value="Portfolio message" />
+          <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" value="https://henrymumana.github.io/thanks.html" />
-          <input type="hidden" id="replyto" name="_replyto" value="" />
 
           <label data-reveal data-type for="name">Full name</label>
           <input id="name" name="name" type="text" autocomplete="name" required />
@@ -79,14 +78,14 @@
           <small id="email-help">Use an address like name@example.com.</small>
 
           <label data-reveal data-type for="school">School or company <span>(optional)</span></label>
-          <input id="school" name="school_or_company" type="text" autocomplete="organization" />
+          <input id="school" name="organization" type="text" autocomplete="organization" />
 
           <label data-reveal data-type for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
           <p class="submission" role="status"></p>
+          <a class="pill primary email-draft" hidden>Open draft in email app <svg aria-hidden="true"><use href="icons.svg?v=2#arrow"></use></svg></a>
           <button class="pill primary" type="submit"><span>Send message</span> <svg aria-hidden="true"><use href="icons.svg?v=2#send"></use></svg></button>
-          <button class="stop-waiting" type="button" hidden>Stop waiting</button>
           <p class="direct">Or email <a href="mailto:henrymumana@gmail.com">henrymumana@gmail.com</a></p>
         </form>
       </main>
@@ -96,6 +95,6 @@
       </footer>
     </div>
 
-    <script src="contact.js?v=2"></script>
+    <script src="contact.js?v=3"></script>
   </body>
 </html>

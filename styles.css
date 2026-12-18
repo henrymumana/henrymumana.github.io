@@ -173,7 +173,8 @@ nav .contact-link {
   background: #10182b;
 }
 
-nav .contact-link[aria-current], nav .contact-link:hover {
+nav .contact-link:is([aria-current], :hover, :focus-visible) {
+  color: white;
   background: #194cbe;
 }
 
@@ -254,6 +255,30 @@ nav .contact-link[aria-current], nav .contact-link:hover {
   background: linear-gradient(90deg, #06102af7 12%, #06102aed 36%, #06102ac9 49%, transparent 66%);
 }
 
+/* Tab reveals the keyboard controls without covering the scene for pointer users. */
+.scene-control {
+  position: absolute;
+  right: 6%;
+  bottom: 84px;
+  cursor: default;
+  background: #101e39;
+}
+
+.scene-control:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.river-lights::after {
+  content: "Off";
+  color: var(--muted);
+}
+
+.river-lights[aria-pressed="true"]::after {
+  content: "On";
+  color: #ffda94;
+}
+
 .explore {
   gap: 8px;
   padding: 10px;
@@ -279,7 +304,7 @@ nav .contact-link[aria-current], nav .contact-link:hover {
   position: relative;
 }
 
-/* After the moving caret finishes the intro, blink beside "I'm". */
+/* Start blinking as soon as the greeting finishes typing. */
 .welcome:not(:has(.caret)) .greeting span::after {
   content: "";
   position: absolute;
@@ -541,7 +566,7 @@ form {
   min-width: 0;
 }
 
-label:not(:first-of-type), form button {
+label:not(:first-of-type), form .pill {
   margin-top: 20px;
 }
 
@@ -569,17 +594,12 @@ form button:disabled {
   color: #ffce99;
 }
 
-.submission:has(+ button:disabled) {
-  color: var(--muted);
+.email-draft:not([hidden]) + button {
+  margin-top: 10px;
 }
 
-.stop-waiting {
-  justify-self: center;
-  color: var(--blue);
-  margin-top: 8px;
-  padding: 6px 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+form .pill {
+  justify-content: center;
 }
 
 .direct {
@@ -667,19 +687,6 @@ small {
 
   .skyline canvas {
     translate: 0 var(--sky-drift, 0px);
-  }
-
-  /* The scene handles pointer input. Tab reveals its keyboard control. */
-  .launch-firework {
-    position: absolute;
-    right: 6%;
-    bottom: 84px;
-    cursor: default;
-  }
-
-  .launch-firework:not(:focus-visible) {
-    opacity: 0;
-    pointer-events: none;
   }
 
   .fireworks {
@@ -955,6 +962,11 @@ small {
   .hero {
     --sky-height: max(240px, 46dvh);
     padding-top: 72px;
+  }
+
+  .hero .explore {
+    bottom: max(4px, env(safe-area-inset-bottom));
+    padding-block: 4px 8px;
   }
 
   .hero .links {
